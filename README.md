@@ -29,4 +29,4 @@ Neue Versionen kommen automatisch. Falls eine Änderung nicht erscheint: App ein
 
 ## Daten
 
-Alles läuft im Handy. Fotos und Ergebnisse werden nicht hochgeladen. Daten können auch per Link übergeben werden: `https://chemograph.github.io/Schussbild/#<H>…</H><Sh>…</Sh>` (URL-kodiert).
+Alles läuft im Handy. Fotos und Ergebnisse werden nicht hochgeladen. Jeder Scan wird unter „Meine Ergebnisse“ dauerhaft auf dem Handy gespeichert (IndexedDB) und kann dort wieder geöffnet oder gelöscht werden. Achtung: Wer die App deinstalliert oder die Browserdaten löscht, löscht auch die gespeicherten Ergebnisse. Daten können auch per Link übergeben werden: `https://chemograph.github.io/Schussbild/#<H>…</H><Sh>…</Sh>` (URL-kodiert).
