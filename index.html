@@ -107,6 +107,10 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
       <button id="exLG" type="button">Beispiel LG (von Rich)</button>
       <button id="exLP" type="button">Beispiel LP (erfunden)</button>
     </div>
+    <h2 style="margin-top:24px">Angaben</h2>
+    <label class="f">Art<select id="art"><option>Wettkampf</option><option>Training</option></select></label>
+    <label class="f">Ort<input id="ort" type="text" placeholder="z. B. Schützenhaus Fuchsmühl" style="font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px"></label>
+    <label class="f">Schuss pro Serie<select id="sz"><option>10</option><option>5</option><option>20</option><option>15</option></select></label>
   </div>
   <div>
     <h2>Oder Text einfügen</h2>
@@ -142,6 +146,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=s=>parseFloat(String(s).trim().replace(',','.'));
 const fmt=(x,d=1)=>x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const SZ=()=>+$('sz').value||10;
 let st={data:null,ser:-1,sel:-1,zoom:'fit',nums:false};
 
 function parse(raw){
@@ -168,7 +173,7 @@ function expect(t,s){const edge=t.d[0]/2+t.bullet/2;return Math.min(10.9,Math.ma
 
 function drawTarget(){
   const svg=$('t'),d=st.data;const t=T[d?typeOf(d):'LG'];
-  const shown=d?d.shots.filter(s=>st.ser<0||Math.floor((s.n-1)/10)===st.ser):[];
+  const shown=d?d.shots.filter(s=>st.ser<0||Math.floor((s.n-1)/SZ())===st.ser):[];
   let R=t.max/2;
   if(st.zoom==='fit'&&shown.length){const far=Math.max(...shown.map(s=>s.r/100))+t.bullet/2;R=Math.min(t.max/2,Math.max(t.minZoom,far*1.12))}
   let o=`<rect x="${-R}" y="${-R}" width="${2*R}" height="${2*R}" fill="#fbfbf8"/>`;
@@ -187,13 +192,13 @@ function drawTarget(){
     o+='</g>';});
   svg.setAttribute('viewBox',`${-R} ${-R} ${2*R} ${2*R}`);svg.innerHTML=o;
 }
-function serOf(sh){const g=[];sh.forEach(s=>{(g[Math.floor((s.n-1)/10)]??=[]).push(s)});return g}
+function serOf(sh){const g=[];sh.forEach(s=>{(g[Math.floor((s.n-1)/SZ())]??=[]).push(s)});return g}
 function render(){
   const d=st.data;if(!d){drawTarget();return}
   const t=T[typeOf(d)],h=d.head,sh=d.shots;
   $('name').textContent=h.name||'Schussbild';
   const date=h.date.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/,'$1.$2.$3');
-  $('meta').innerHTML=[[h.disc||t.name,''],[h.info,''],[h.stand,'Stand '],[date+(h.time?', '+h.time:''),'']].filter(x=>x[0]).map(([v,p])=>`<span>${esc(p)}<b>${esc(v)}</b></span>`).join('');
+  $('meta').innerHTML=[[$('art').value,''],[$('ort').value.trim(),''],[h.disc||t.name,''],[h.info,''],[h.stand,'Stand '],[date+(h.time?', '+h.time:''),'']].filter(x=>x[0]).map(([v,p])=>`<span>${esc(p)}<b>${esc(v)}</b></span>`).join('');
   const zt=sh.reduce((a,s)=>a+s.v,0),ring=sh.reduce((a,s)=>a+Math.floor(s.v),0),ix=sh.filter(s=>s.v>=t.ix-1e-9).length;
   const best=sh.length?sh.reduce((a,s)=>s.r<a.r?s:a):null;
   const wm=$('wert').value,Z=wm==='zt'||(wm==='auto'&&/auflage/i.test(h.disc+' '+h.info));
@@ -254,12 +259,14 @@ $('go').addEventListener('click',()=>load($('txt').value,'Text übernommen'));
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('txt').value);info('Text kopiert.')}catch(e){info('Kopieren nicht erlaubt, bitte Text markieren.',true)}});
 $('exLG').addEventListener('click',()=>load(EX_LG,'Beispiel LG'));
 $('exLP').addEventListener('click',()=>load(EX_LP,'Beispiel LP (erfundene Werte)'));
-$('disc').addEventListener('change',render);$('wert').addEventListener('change',render);$('ang').addEventListener('change',render);
+$('disc').addEventListener('change',render);
+for(const id of['art','ort','sz']){const el=$(id);try{const v=localStorage.getItem('sb-'+id);if(v!==null)el.value=v}catch(e){}el.addEventListener(id==='ort'?'input':'change',()=>{try{localStorage.setItem('sb-'+id,el.value)}catch(e){}if(id==='sz')st.ser=-1;render()})}
+$('wert').addEventListener('change',render);$('ang').addEventListener('change',render);
 function zoom(z){st.zoom=z;$('zFit').classList.toggle('on',z==='fit');$('zAll').classList.toggle('on',z==='all');drawTarget()}
 $('zFit').addEventListener('click',()=>zoom('fit'));$('zAll').addEventListener('click',()=>zoom('all'));
 $('zNum').addEventListener('click',()=>{st.nums=!st.nums;$('zNum').classList.toggle('on',st.nums);drawTarget()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.ser=+b.dataset.s;st.sel=-1;render()});
-const pick=n=>{st.sel=st.sel===n?-1:n;if(st.sel>0&&st.ser>=0&&Math.floor((n-1)/10)!==st.ser)st.ser=-1;render()};
+const pick=n=>{st.sel=st.sel===n?-1:n;if(st.sel>0&&st.ser>=0&&Math.floor((n-1)/SZ())!==st.ser)st.ser=-1;render()};
 $('ser').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b)pick(+b.dataset.n)});
 $('t').addEventListener('click',e=>{const g=e.target.closest('g[data-n]');if(g)pick(+g.dataset.n)});
 
