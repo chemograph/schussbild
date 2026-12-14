@@ -116,6 +116,8 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
       <summary>Einstellungen und Datenprüfung</summary>
       <label class="f">Scheibe
         <select id="disc"><option value="auto">Automatisch aus Disziplin</option><option value="LG">Luftgewehr 10 m</option><option value="LP">Luftpistole 10 m</option></select></label>
+      <label class="f">Wertung
+        <select id="wert"><option value="auto">Automatisch (Auflage = Zehntel)</option><option value="ring">Ganze Ringe</option><option value="zt">Zehntel</option></select></label>
       <label class="f">Winkel 0° liegt
         <select id="ang"><option value="math">rechts (3 Uhr), Drehung gegen den Uhrzeigersinn</option><option value="mathcw">rechts (3 Uhr), Drehung im Uhrzeigersinn</option><option value="top">oben (12 Uhr), Drehung im Uhrzeigersinn</option></select></label>
       <div id="chk"></div>
@@ -194,13 +196,14 @@ function render(){
   $('meta').innerHTML=[[h.disc||t.name,''],[h.info,''],[h.stand,'Stand '],[date+(h.time?', '+h.time:''),'']].filter(x=>x[0]).map(([v,p])=>`<span>${esc(p)}<b>${esc(v)}</b></span>`).join('');
   const zt=sh.reduce((a,s)=>a+s.v,0),ring=sh.reduce((a,s)=>a+Math.floor(s.v),0),ix=sh.filter(s=>s.v>=t.ix-1e-9).length;
   const best=sh.length?sh.reduce((a,s)=>s.r<a.r?s:a):null;
-  $('figs').innerHTML=`<div class="big"><b>${ring}</b><span>Ringe · ${fmt(zt)} Zehntel</span></div>
+  const wm=$('wert').value,Z=wm==='zt'||(wm==='auto'&&/auflage/i.test(h.disc+' '+h.info));
+  $('figs').innerHTML=`<div class="big">${Z?`<b>${fmt(zt)}</b><span>Zehntel (Auflage) · ${ring} Ringe</span>`:`<b>${ring}</b><span>Ringe · ${fmt(zt)} Zehntel</span>`}</div>
    <div><b>${sh.length}${h.soll?'/'+h.soll:''}</b><span>Schuss</span></div>
    <div><b>${ix}</b><span>Innenzehner</span></div>
    <div><b>${best?fmt(best.r):'–'}</b><span>bester Teiler${best?', Schuss '+best.n:''}</span></div>`;
   const g=serOf(sh);
   $('chips').innerHTML=`<button type="button" data-s="-1" class="${st.ser<0?'on':''}">Alle</button>`+g.map((x,i)=>`<button type="button" data-s="${i}" class="${st.ser===i?'on':''}">S${i+1}</button>`).join('');
-  $('ser').innerHTML=g.map((x,i)=>`<div class="row"><span>S${i+1}</span><div class="cells">${x.map(s=>`<button type="button" data-n="${s.n}" class="${s.v>=t.ix-1e-9?'ix ':''}${s.n===st.sel?'sel ':''}${s.n===sh.length?'last':''}" aria-label="Schuss ${s.n}: ${fmt(s.v)}">${fmt(s.v)}</button>`).join('')}</div><div class="sum">${x.reduce((a,s)=>a+Math.floor(s.v),0)}<small>${fmt(x.reduce((a,s)=>a+s.v,0))}</small></div></div>`).join('')||'<p class="small">Keine Schüsse im Text.</p>';
+  $('ser').innerHTML=g.map((x,i)=>`<div class="row"><span>S${i+1}</span><div class="cells">${x.map(s=>`<button type="button" data-n="${s.n}" class="${s.v>=t.ix-1e-9?'ix ':''}${s.n===st.sel?'sel ':''}${s.n===sh.length?'last':''}" aria-label="Schuss ${s.n}: ${fmt(s.v)}">${fmt(s.v)}</button>`).join('')}</div><div class="sum">${Z?fmt(x.reduce((a,s)=>a+s.v,0)):x.reduce((a,s)=>a+Math.floor(s.v),0)}<small>${Z?x.reduce((a,s)=>a+Math.floor(s.v),0):fmt(x.reduce((a,s)=>a+s.v,0))}</small></div></div>`).join('')||'<p class="small">Keine Schüsse im Text.</p>';
   const s=sh.find(s=>s.n===st.sel);
   info(s?`Schuss ${s.n}: ${fmt(s.v)} · Teiler ${fmt(s.r)} · Winkel ${fmt(s.a,1)}°`:'Auf einen Wert oder Treffer tippen für Details. Fett = Innenzehner, orange = letzter Schuss.');
   // Datenprüfung
@@ -251,7 +254,7 @@ $('go').addEventListener('click',()=>load($('txt').value,'Text übernommen'));
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('txt').value);info('Text kopiert.')}catch(e){info('Kopieren nicht erlaubt, bitte Text markieren.',true)}});
 $('exLG').addEventListener('click',()=>load(EX_LG,'Beispiel LG'));
 $('exLP').addEventListener('click',()=>load(EX_LP,'Beispiel LP (erfundene Werte)'));
-$('disc').addEventListener('change',render);$('ang').addEventListener('change',render);
+$('disc').addEventListener('change',render);$('wert').addEventListener('change',render);$('ang').addEventListener('change',render);
 function zoom(z){st.zoom=z;$('zFit').classList.toggle('on',z==='fit');$('zAll').classList.toggle('on',z==='all');drawTarget()}
 $('zFit').addEventListener('click',()=>zoom('fit'));$('zAll').addEventListener('click',()=>zoom('all'));
 $('zNum').addEventListener('click',()=>{st.nums=!st.nums;$('zNum').classList.toggle('on',st.nums);drawTarget()});
