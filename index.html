@@ -121,7 +121,8 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
     <p id="info"></p>
   </section>
 </main></div>
-<section class="band"><div class="wrap"><h2>Meine Ergebnisse</h2><div class="ser" id="hist"></div><p class="small">Gespeichert nur auf diesem Handy, im Speicher der App.</p></div></section>
+<section class="band"><div class="wrap"><h2>Meine Ergebnisse</h2><div class="ser" id="hist"></div><div class="tools"><button id="bak" type="button">Sicherung speichern</button><label class="btn" for="rst">Sicherung laden<input id="rst" type="file" accept=".json,application/json"></label></div>
+<p class="small" id="bakInfo">Die Ergebnisse liegen im Speicher der App auf diesem Handy. Beim Löschen der Browserdaten oder Neuinstallieren gehen sie verloren. Darum ab und zu „Sicherung speichern“ und die Datei z. B. in Google Drive oder Downloads ablegen.</p></div></section>
 
 
 <div id="cam" role="dialog" aria-label="Live-Scan"><video id="vid" playsinline muted></video><p id="camMsg">QR-Code mittig ins Bild halten, Handy ruhig halten …</p><button id="camX" type="button">Abbrechen</button></div>
@@ -225,6 +226,20 @@ async function hist(){let all=[];try{all=await tx('readonly',o=>o.getAll())}catc
 $('hist').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.o){const e=await tx('readonly',o=>o.get(+b.dataset.o));if(!e)return;$('art').value=e.art||'Wettkampf';$('ort').value=e.ort||'';$('sz').value=String(e.sz||10);st.id=e.id;load(e.text,'Gespeichertes Ergebnis',true)}
   if(b.dataset.d){if(b.dataset.c){await tx('readwrite',o=>o.delete(+b.dataset.d));if(st.id===+b.dataset.d){st.id=null;st.data=null;render()}hist()}else{b.dataset.c=1;b.textContent='Wirklich?';b.classList.add('pri');setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Löschen';b.classList.remove('pri')}},4000)}}});
+async function backup(){const all=await tx('readonly',o=>o.getAll());const d=new Date(),n=`Schussbild-Sicherung_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  const f=new File([JSON.stringify({app:'schussbild',v:1,saved:Date.now(),entries:all.map(({id,...e})=>e)})],n,{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:n});done(all.length);return}}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);done(all.length)}
+function done(k){try{localStorage.setItem('sb-bak',Date.now())}catch(e){}info(k+' Ergebnisse gesichert.');bakNote()}
+function bakNote(){let t=0;try{t=+localStorage.getItem('sb-bak')||0}catch(e){}const el=$('bakInfo');if(t&&!el.dataset.base)el.dataset.base=el.textContent;if(t)el.textContent=(el.dataset.base||el.textContent)+' Letzte Sicherung: '+new Date(t).toLocaleDateString('de-DE')+'.'}
+$('bak').addEventListener('click',()=>backup().catch(e=>info('Sicherung fehlgeschlagen: '+e.message,true)));
+$('rst').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;
+  try{const j=JSON.parse(await f.text());if(j.app!=='schussbild'||!Array.isArray(j.entries))throw new Error('Keine Schussbild-Sicherung.');
+    const have=new Set((await tx('readonly',o=>o.getAll())).map(e=>e.text));let k=0;
+    for(const e of j.entries){if(typeof e.text!=='string'||have.has(e.text))continue;parse(e.text);await tx('readwrite',o=>o.put({text:e.text,saved:+e.saved||Date.now(),art:String(e.art||''),ort:String(e.ort||''),sz:+e.sz||10}));k++}
+    hist();info(k+' Ergebnisse aus der Sicherung übernommen'+(j.entries.length-k?', '+(j.entries.length-k)+' waren schon vorhanden.':'.'))}
+  catch(e){info('Sicherung konnte nicht geladen werden: '+e.message,true)}});
+bakNote();
 function info(m,err){const e=$('info');e.textContent=m;e.className=err?'err':''}
 function load(text,src,noSave){
   try{const d=parse(text);st={...st,data:d,ser:-1,sel:-1};st.txt=text.trim();render();
