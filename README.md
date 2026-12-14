@@ -2,7 +2,7 @@
 
 Web-App fürs Handy: QR-Code vom Standbildschirm scannen und das Schussbild maßstabsgetreu auf der Luftgewehr- oder Luftpistolen-Scheibe anzeigen, mit Ringen, Zehnteln, Innenzehnern, Teiler und Serien.
 
-**Adresse:** https://chemograph.github.io/Schussbild/
+**Adresse:** https://chemograph.github.io/schussbild/
 
 ## App aufs Handy holen
 
@@ -29,4 +29,4 @@ Neue Versionen kommen automatisch. Falls eine Änderung nicht erscheint: App ein
 
 ## Daten
 
-Alles läuft im Handy. Fotos und Ergebnisse werden nicht hochgeladen. Jeder Scan wird unter „Meine Ergebnisse“ dauerhaft auf dem Handy gespeichert (IndexedDB) und kann dort wieder geöffnet oder gelöscht werden. Achtung: Wer die App deinstalliert oder die Browserdaten löscht, löscht auch die gespeicherten Ergebnisse. Daten können auch per Link übergeben werden: `https://chemograph.github.io/Schussbild/#<H>…</H><Sh>…</Sh>` (URL-kodiert).
+Alles läuft im Handy. Fotos und Ergebnisse werden nicht hochgeladen. Jeder Scan wird unter „Meine Ergebnisse“ dauerhaft auf dem Handy gespeichert (IndexedDB) und kann dort wieder geöffnet oder gelöscht werden. Achtung: Wer die App deinstalliert oder die Browserdaten löscht, löscht auch die gespeicherten Ergebnisse. Daten können auch per Link übergeben werden: `https://chemograph.github.io/schussbild/#<H>…</H><Sh>…</Sh>` (URL-kodiert).
