@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Schussbild per QR-Code</title>
-<meta name="claude:search" content="Handy-Webseite, die das Ergebnis eines Luftgewehr- oder Luftpistolen-Wettkampfs als Schussbild zeigt. Man fotografiert den QR-Code vom Standbildschirm oder fügt dessen Text ein, die Seite zeichnet alle Treffer maßstabsgetreu auf die 10-m-Scheibe und rechnet Serien, Ringe, Zehntel und Teiler. Ähnlich der Trefferanzeige elektronischer Schießstände.">
+<meta name="claude:search" content="Handy-Webseite, die das Ergebnis eines Luftgewehr- oder Luftpistolen-Wettkampfs als Schussbild zeigt. Man fotografiert den QR-Code vom Standbildschirm oder fügt dessen Text ein, die Seite zeichnet alle Treffer maßstabsgetreu auf die 10-m-Scheibe und rechnet Serien, Ringe, Zehntel und Teiler. Startet mit der Eingabe. Ähnlich der Trefferanzeige elektronischer Schießstände.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ff4f00">
 <link rel="icon" href="icon-192.png">
@@ -56,7 +56,7 @@ button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(max-width:600px){.cells{grid-template-columns:repeat(5,minmax(0,1fr))}}
 #info{min-height:1.5em;color:var(--mute);margin:8px 0 0;font-size:15px}
 #info.err{color:#d0021b}
-.load{background:var(--card);border-top:1px solid var(--line);margin-top:clamp(20px,4vw,40px)}
+.load{background:var(--card);border-block:1px solid var(--line);margin-top:16px}
 .load .grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:880px){.load .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
@@ -78,7 +78,36 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
   <p class="meta" id="meta">QR-Code vom Standbildschirm fotografieren oder Text einfügen.</p>
 </div></header>
 
-<div class="band"><main class="wrap">
+<section class="band load"><div class="wrap grid">
+  <div>
+    <h2>Schussbild laden</h2>
+    <div class="tools">
+      <label class="btn pri" for="file">QR-Code fotografieren<input id="file" type="file" accept="image/*" capture="environment"></label>
+      <button id="live" type="button">Live-Scan</button>
+    </div>
+    <p class="small">Am Handy öffnet „QR-Code fotografieren“ direkt die Kamera. Das Foto bleibt im Gerät, es wird nichts hochgeladen.</p>
+    <h2 style="margin-top:24px">Angaben</h2>
+    <label class="f">Art<select id="art"><option>Wettkampf</option><option>Training</option></select></label>
+    <label class="f">Ort<input id="ort" type="text" placeholder="z. B. Schützenhaus Fuchsmühl" style="font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px"></label>
+    <label class="f">Schuss pro Serie<select id="sz"><option>10</option><option>5</option><option>20</option><option>15</option></select></label>
+  </div>
+  <div>
+    <h2>Oder Text einfügen</h2>
+    <textarea id="txt" placeholder="Text aus dem QR-Code hier einfügen" spellcheck="false" aria-label="Text aus dem QR-Code"></textarea>
+    <div class="tools"><button id="go" class="pri" type="button">Anzeigen</button><button id="copy" type="button">Text kopieren</button></div>
+    <details>
+      <summary>Einstellungen und Datenprüfung</summary>
+      <label class="f">Scheibe
+        <select id="disc"><option value="auto">Automatisch aus Disziplin</option><option value="LG">Luftgewehr 10 m</option><option value="LP">Luftpistole 10 m</option></select></label>
+      <label class="f">Wertung
+        <select id="wert"><option value="auto">Automatisch (Auflage = Zehntel)</option><option value="ring">Ganze Ringe</option><option value="zt">Zehntel</option></select></label>
+      <label class="f">Winkel 0° liegt
+        <select id="ang"><option value="math">rechts (3 Uhr), Drehung gegen den Uhrzeigersinn</option><option value="mathcw">rechts (3 Uhr), Drehung im Uhrzeigersinn</option><option value="top">oben (12 Uhr), Drehung im Uhrzeigersinn</option></select></label>
+      <div id="chk"></div>
+    </details>
+  </div>
+</div></section>
+<div class="band" id="res" hidden><main class="wrap">
   <section>
     <div class="tgt"><svg id="t" role="img" aria-label="Schussbild auf der Scheibe"></svg></div>
     <div class="tools">
@@ -95,47 +124,12 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
   </section>
 </main></div>
 
-<section class="band load"><div class="wrap grid">
-  <div>
-    <h2>Schussbild laden</h2>
-    <div class="tools">
-      <label class="btn pri" for="file">QR-Code fotografieren<input id="file" type="file" accept="image/*" capture="environment"></label>
-      <button id="live" type="button">Live-Scan</button>
-    </div>
-    <p class="small">Am Handy öffnet „QR-Code fotografieren“ direkt die Kamera. Das Foto bleibt im Gerät, es wird nichts hochgeladen.</p>
-    <div class="tools">
-      <button id="exLG" type="button">Beispiel LG (von Rich)</button>
-      <button id="exLP" type="button">Beispiel LP (erfunden)</button>
-    </div>
-    <h2 style="margin-top:24px">Angaben</h2>
-    <label class="f">Art<select id="art"><option>Wettkampf</option><option>Training</option></select></label>
-    <label class="f">Ort<input id="ort" type="text" placeholder="z. B. Schützenhaus Fuchsmühl" style="font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px"></label>
-    <label class="f">Schuss pro Serie<select id="sz"><option>10</option><option>5</option><option>20</option><option>15</option></select></label>
-  </div>
-  <div>
-    <h2>Oder Text einfügen</h2>
-    <textarea id="txt" placeholder="&lt;H&gt;…&lt;/H&gt;&lt;Sh&gt;…&lt;/Sh&gt;" spellcheck="false" aria-label="Text aus dem QR-Code"></textarea>
-    <div class="tools"><button id="go" class="pri" type="button">Anzeigen</button><button id="copy" type="button">Text kopieren</button></div>
-    <details>
-      <summary>Einstellungen und Datenprüfung</summary>
-      <label class="f">Scheibe
-        <select id="disc"><option value="auto">Automatisch aus Disziplin</option><option value="LG">Luftgewehr 10 m</option><option value="LP">Luftpistole 10 m</option></select></label>
-      <label class="f">Wertung
-        <select id="wert"><option value="auto">Automatisch (Auflage = Zehntel)</option><option value="ring">Ganze Ringe</option><option value="zt">Zehntel</option></select></label>
-      <label class="f">Winkel 0° liegt
-        <select id="ang"><option value="math">rechts (3 Uhr), Drehung gegen den Uhrzeigersinn</option><option value="mathcw">rechts (3 Uhr), Drehung im Uhrzeigersinn</option><option value="top">oben (12 Uhr), Drehung im Uhrzeigersinn</option></select></label>
-      <div id="chk"></div>
-    </details>
-  </div>
-</div></section>
 
 <div id="cam" role="dialog" aria-label="Live-Scan"><video id="vid" playsinline muted></video><p id="camMsg">QR-Code ins Bild halten …</p><button id="camX" type="button">Abbrechen</button></div>
 
 <script src="jsQR.js"></script>
 <script>
 {
-const EX_LG='<H>19/03/2026|11:15:12|Linie1 Datei1|1|Luftgewehr 10m|40|RWK Luftgewehr</H><Sh>10.3|158.96|177,404#10.6|84.91|147,358#10.1|207.17|237,438#10.4|147.53|300,284#10.6|100.07|149,026#10|238.45|304,716#10.4|135.8|253,487#10.3|154.94|43,117#9.9|261.61|120,201#10.6|88.36|9,313#10.2|176.58|31,782#10.5|119.87|123,292#10.4|132.29|21,6#10.6|91.98|110,957#10.4|146.52|35,892#10.4|127.23|158,901#10.4|139.83|256,391#10.6|83.82|216,706#10|239.89|188,583#10.4|126.24|51,432#10.3|156.75|151,08#10.3|151.58|27,546#10.5|119.17|30,288#10.2|188.29|264,759#10.9|10.89|336,732#10.6|85.79|64,301#10.8|30.03|357,328#9.9|254.93|73,712#10.4|143.55|85,445#10.3|171.21|6,237#10.6|85.75|27,88#9.7|304.43|22,378#10.8|46.53|135#10.1|210.39|332,022#10.5|112.33|304,114#10.5|109.32|222,887#10|230.8|317,002#10.6|127.9|333,435#10.6|90.09|200,467#10.1|88.7|177,221#</Sh>';
-const EX_LP='<H>14/12/2026|19:42:05|Beispiel Schütze|3|Luftpistole 10m|40|RWK Luftpistole</H><Sh>10.6|293.65|116,597#10.1|654.07|261,32#9.7|1023.72|211,483#9.2|1383.17|6,916#9.3|1290.83|358,837#10.2|592.10|350,655#8.7|1800.55|159,153#10|749.49|19,38#7.4|2801.17|232,364#9.5|1162.23|224,527#10.2|599.20|324,2#9.4|1239.27|305,695#10.3|507.47|15,261#8.8|1690.87|109,962#9.4|1270.73|53,139#9.4|1234.19|244,447#10.4|475.53|241,288#9.9|845.71|358,189#9.2|1395.19|255,807#9.5|1125.39|112,059#10|739.38|182,385#8.4|2035.19|287,712#9.5|1154.91|79,86#8.2|2166.78|197,561#9.5|1199.45|271,588#10|788.53|332,139#9|1583.59|157,319#9.5|1154.86|39,877#8.8|1737.45|3,249#8.8|1751.80|279,237#9.4|1276.91|310,364#8.8|1726.69|258,374#9.4|1271.99|224,04#7.2|2980.58|301,734#9.1|1453.94|181,447#8.7|1769.94|10,955#6.4|3631.61|237,712#9.4|1235.66|296,075#9.3|1330.79|144,378#9.2|1367.88|354,672#</Sh>';
 
 // Scheibenmaße laut Rich (Ø in mm, Ring 10 … 1). Bei LG steht in der Tabelle zweimal "9", der zweite ist der 8er.
 const T={
@@ -194,7 +188,7 @@ function drawTarget(){
 }
 function serOf(sh){const g=[];sh.forEach(s=>{(g[Math.floor((s.n-1)/SZ())]??=[]).push(s)});return g}
 function render(){
-  const d=st.data;if(!d){drawTarget();return}
+  const d=st.data;$('res').hidden=!d;if(!d)return;
   const t=T[typeOf(d)],h=d.head,sh=d.shots;
   $('name').textContent=h.name||'Schussbild';
   const date=h.date.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/,'$1.$2.$3');
@@ -257,8 +251,6 @@ $('live').addEventListener('click',async()=>{
 $('camX').addEventListener('click',stopCam);
 $('go').addEventListener('click',()=>load($('txt').value,'Text übernommen'));
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('txt').value);info('Text kopiert.')}catch(e){info('Kopieren nicht erlaubt, bitte Text markieren.',true)}});
-$('exLG').addEventListener('click',()=>load(EX_LG,'Beispiel LG'));
-$('exLP').addEventListener('click',()=>load(EX_LP,'Beispiel LP (erfundene Werte)'));
 $('disc').addEventListener('change',render);
 for(const id of['art','ort','sz']){const el=$(id);try{const v=localStorage.getItem('sb-'+id);if(v!==null)el.value=v}catch(e){}el.addEventListener(id==='ort'?'input':'change',()=>{try{localStorage.setItem('sb-'+id,el.value)}catch(e){}if(id==='sz')st.ser=-1;render()})}
 $('wert').addEventListener('change',render);$('ang').addEventListener('change',render);
@@ -272,9 +264,9 @@ $('t').addEventListener('click',e=>{const g=e.target.closest('g[data-n]');if(g)p
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 // Start: Daten aus der Adresse (#<H>…), sonst zuletzt geladene, sonst Beispiel LG
-let start=EX_LG,src='';
+let start='',src='';
 try{const h=decodeURIComponent(location.hash.slice(1));if(/<Sh>/i.test(h)){start=h;src='Aus dem Link'}else{const l=localStorage.getItem('sb-last');if(l)start=l}}catch(e){}
-try{const d=parse(start);st.data=d;$('txt').value=start;render();if(src)info(src+' – '+d.shots.length+' Schuss geladen.')}catch(e){render()}
+if(start){try{const d=parse(start);st.data=d;$('txt').value=start;render();if(src)info(src+' – '+d.shots.length+' Schuss geladen.')}catch(e){render()}}
 }
 </script>
 </body>
