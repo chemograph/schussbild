@@ -1,4 +1,32 @@
 # Schussbild
 
-Handy-Web-App (PWA): QR-Code vom Standbildschirm scannen und das Schussbild auf der LG-/LP-Scheibe anzeigen.
-Daten können auch per Link übergeben werden: `index.html#<H>…</H><Sh>…</Sh>` (URL-kodiert).
+Web-App fürs Handy: QR-Code vom Standbildschirm scannen und das Schussbild maßstabsgetreu auf der Luftgewehr- oder Luftpistolen-Scheibe anzeigen, mit Ringen, Zehnteln, Innenzehnern, Teiler und Serien.
+
+**Adresse:** https://chemograph.github.io/schussbild/
+
+## App aufs Handy holen
+
+Die App wird nicht über einen App-Store installiert, sondern direkt aus dem Browser (sogenannte „Progressive Web App“). Sie bekommt dann ein eigenes Icon, startet im Vollbild und funktioniert auch ohne Internet.
+
+**Android (Chrome, Samsung Internet, Edge)**
+1. Adresse oben in Chrome öffnen.
+2. Menü (drei Punkte oben rechts) → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“.
+3. Bestätigen. Das Icon „Schussbild“ liegt jetzt auf dem Startbildschirm.
+
+**iPhone / iPad (ab iOS 16.4)**
+1. Adresse in **Safari** öffnen.
+2. Teilen-Symbol (Quadrat mit Pfeil) → „Zum Home-Bildschirm“.
+3. „Hinzufügen“ tippen.
+
+**Computer (Windows, macOS, Linux)**
+In Chrome oder Edge die Adresse öffnen und auf das Installieren-Symbol rechts in der Adresszeile klicken. Firefox kann die Seite normal anzeigen, aber nicht als App installieren.
+
+Beim ersten Scannen fragt das Handy, ob die App die Kamera benutzen darf: mit „Zulassen“ bestätigen.
+
+## Updates
+
+Neue Versionen kommen automatisch. Falls eine Änderung nicht erscheint: App einmal ganz schließen und neu öffnen.
+
+## Daten
+
+Alles läuft im Handy. Fotos und Ergebnisse werden nicht hochgeladen. Daten können auch per Link übergeben werden: `https://chemograph.github.io/schussbild/#<H>…</H><Sh>…</Sh>` (URL-kodiert).
