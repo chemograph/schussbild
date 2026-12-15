@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Schussbild per QR-Code</title>
+<title>Schussbild-App</title>
 <meta name="claude:search" content="Handy-Webseite, die das Ergebnis eines Luftgewehr- oder Luftpistolen-Wettkampfs als Schussbild zeigt. Man fotografiert den QR-Code vom Standbildschirm oder fügt dessen Text ein, die Seite zeichnet alle Treffer maßstabsgetreu auf die 10-m-Scheibe und rechnet Serien, Ringe, Zehntel und Teiler. Startet mit der Eingabe. Ähnlich der Trefferanzeige elektronischer Schießstände.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d6e1f">
@@ -21,7 +21,7 @@ header.band{padding-bottom:0}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:600;margin:0 0 6px}
 header.band{background:#0d6e1f;color:#fff;padding-bottom:20px}header .meta,header .meta b{color:#e3f1e5}.beta{background:#fff!important;color:#0d6e1f!important}
 .hd{display:flex;gap:16px;align-items:center}.logo{flex:none;width:clamp(56px,12vw,88px);height:auto;border-radius:50%;background:#fff;padding:3px}
-.beta{display:inline-block;margin:0 0 10px;padding:2px 10px;border-radius:99px;background:var(--acc);color:#fff;font-size:13px;font-weight:600}
+.app{margin:0 0 8px;font-size:17px}.beta{display:inline-block;margin:0 0 0 6px;padding:2px 10px;border-radius:99px;background:var(--acc);color:#fff;font-size:13px;font-weight:600}
 footer{font-size:14px;color:var(--mute)}footer h3{font-size:15px;color:var(--ink);margin:18px 0 4px}footer p{margin:4px 0}
 h2{font-size:20px;margin:0 0 12px;font-weight:600}
 .meta{color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 18px;margin:0}
@@ -77,8 +77,8 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
 </head>
 <body>
 <header class="band"><div class="wrap hd"><img class="logo" src="logo.jpg" alt="Logo Schützengesellschaft „Andreas Hofer“ Fuchsmühl" width="72" height="72"><div>
-  <p class="beta">Beta-Version · nur für den vereinsinternen Gebrauch</p>
-  <h1 id="name">Schussbild</h1>
+  <p class="app"><b>Schussbild-App</b> <span class="beta">Beta · nur vereinsintern</span></p>
+  <h1 id="name">Schussbild-App</h1>
   <p class="meta" id="meta">QR-Code vom Standbildschirm fotografieren oder ein Bild hochladen.</p>
 </div></div></header>
 
@@ -142,7 +142,7 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
 
 
 <footer class="band"><div class="wrap">
-  <p><b style="color:var(--ink)">Schussbild – App der Schützengesellschaft „Andreas Hofer“ Fuchsmühl e.V.</b><br>Gebaut von Christoph Schröck. Beta-Version, nur zur vereinsinternen Nutzung.</p>
+  <p><b style="color:var(--ink)">Schussbild-App der Schützengesellschaft „Andreas Hofer“ Fuchsmühl e.V.</b><br>Gebaut von Christoph Schröck. Beta-Version, nur zur vereinsinternen Nutzung.</p>
   <details><summary>Info, Impressum und Datenschutz</summary>
     <h3>Impressum</h3>
     <p>Schützengesellschaft „Andreas Hofer“ e.V. (Sitz: Fuchsmühl)<br>St.-Leonhard-Platz 1<br>95689 Fuchsmühl<br>Vertreten durch den 1. Schützenmeister Stefan Kraus<br>Registergericht: Amtsgericht Weiden i. d. OPf., VR 20165<br>E-Mail: christoph.schroeck@andreas-hofer-fuchsmuehl.de</p><p>App entwickelt von Christoph Schröck.</p>
@@ -224,7 +224,7 @@ function serOf(sh){const g=[];sh.forEach(s=>{(g[Math.floor((s.n-1)/SZ())]??=[]).
 function render(){
   const d=st.data;$('res').hidden=!d;if(!d)return;
   const t=T[typeOf(d)],h=d.head,sh=d.shots;
-  $('name').textContent=h.name||'Schussbild';
+  $('name').textContent=h.name||'Schussbild-App';
   const date=h.date.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/,'$1.$2.$3');
   $('meta').innerHTML=[[$('art').value,''],[$('ort').value.trim(),''],[h.disc||t.name,''],[h.info,''],[h.stand,'Stand '],[date+(h.time?', '+h.time:''),'']].filter(x=>x[0]).map(([v,p])=>`<span>${esc(p)}<b>${esc(v)}</b></span>`).join('');
   const zt=sh.reduce((a,s)=>a+s.v,0),ring=sh.reduce((a,s)=>a+Math.floor(s.v),0),ix=sh.filter(s=>s.v>=t.ix-1e-9).length;
