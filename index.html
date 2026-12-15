@@ -9,18 +9,18 @@
 <meta name="theme-color" content="#ff4f00">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111,#eceef0);--mute:light-dark(#5d6168,#a3a8af);--line:light-dark(#cfd2d6,#33363b);--acc:#ff4f00;--shot:#ffcc00}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 .band{padding:clamp(16px,3vw,36px) max(4vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 header.band{padding-bottom:0}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:600;margin:0 0 6px}
+.beta{display:inline-block;margin:0 0 10px;padding:2px 10px;border-radius:99px;background:var(--acc);color:#fff;font-size:13px;font-weight:600}
+footer{font-size:14px;color:var(--mute)}footer h3{font-size:15px;color:var(--ink);margin:18px 0 4px}footer p{margin:4px 0}
 h2{font-size:20px;margin:0 0 12px;font-weight:600}
 .meta{color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 18px;margin:0}
 .meta b{color:var(--ink);font-weight:500}
@@ -75,6 +75,7 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
 </head>
 <body>
 <header class="band"><div class="wrap">
+  <p class="beta">Beta-Version · nur für den vereinsinternen Gebrauch</p>
   <h1 id="name">Schussbild</h1>
   <p class="meta" id="meta">QR-Code vom Standbildschirm fotografieren oder Text einfügen.</p>
 </div></header>
@@ -130,6 +131,21 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
 <section class="band"><div class="wrap"><h2>Meine Ergebnisse</h2><div class="ser" id="hist"></div><div class="tools"><button id="bak" type="button">Sicherung speichern</button><label class="btn" for="rst">Sicherung laden<input id="rst" type="file" accept=".json,application/json"></label></div>
 <p class="small" id="bakInfo">Die Ergebnisse liegen im Speicher der App auf diesem Handy. Beim Löschen der Browserdaten oder Neuinstallieren gehen sie verloren. Darum ab und zu „Sicherung speichern“ und die Datei z. B. in Google Drive oder Downloads ablegen.</p></div></section>
 
+
+<footer class="band"><div class="wrap">
+  <p><b style="color:var(--ink)">Schussbild – App der SG „Andreas Hofer“ Fuchsmühl e.V.</b><br>Gebaut von Christoph Schröck. Beta-Version, nur zur vereinsinternen Nutzung.</p>
+  <details><summary>Info, Impressum und Datenschutz</summary>
+    <h3>Impressum</h3>
+    <p>Christoph Schröck<br>STRASSE UND HAUSNUMMER EINTRAGEN<br>PLZ ORT EINTRAGEN<br>E-Mail: E-MAIL EINTRAGEN</p>
+    <h3>Datenschutz</h3>
+    <p>Alle Ergebnisse, Angaben und Fotos bleiben auf deinem Gerät, im Speicher dieser App. Es gibt keinen eigenen Server und kein Benutzerkonto. Fotos vom QR-Code werden nur ausgewertet, nicht gespeichert oder hochgeladen.</p>
+    <p>Die App wird über GitHub Pages (GitHub Inc., USA) ausgeliefert. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse. Siehe die Datenschutzerklärung von GitHub.</p>
+    <p>Daten gehen nur dann an Shotmetrix (Shotmetrix Kemmer GmbH), wenn du selbst „An Shotmetrix übergeben“ nutzt und den Code öffnest oder scannst. Dann gilt die Datenschutzerklärung von Shotmetrix.</p>
+    <p>Daten löschen: In „Meine Ergebnisse“ einzeln löschen oder die App deinstallieren bzw. die Websitedaten im Browser löschen.</p>
+    <h3>Verwendete Software</h3>
+    <p>Shotmetrix-QRCode (Apache License 2.0, © Shotmetrix Kemmer GmbH). Diese App erzeugt QR-Codes im Shotmetrix-Format und ist kein Produkt von Shotmetrix.<br>zxing-wasm (MIT) mit ZXing-C++ (Apache License 2.0) · jsQR (Apache License 2.0) · qrcode-generator (MIT, © Kazuhiko Arase).<br>Quellcode und Lizenztexte: github.com/chemograph/schussbild</p>
+  </details>
+</div></footer>
 
 <div id="cam" role="dialog" aria-label="Live-Scan"><video id="vid" playsinline muted></video><p id="camMsg">QR-Code mittig ins Bild halten, Handy ruhig halten …</p><button id="camX" type="button">Abbrechen</button></div>
 
