@@ -19,6 +19,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
 .wrap{max-width:1180px;margin:0 auto}
 header.band{padding-bottom:0}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:600;margin:0 0 6px}
+.hd{display:flex;gap:16px;align-items:center}.logo{flex:none;width:clamp(56px,12vw,88px);height:auto;border-radius:50%;background:#fff;padding:3px}
 .beta{display:inline-block;margin:0 0 10px;padding:2px 10px;border-radius:99px;background:var(--acc);color:#fff;font-size:13px;font-weight:600}
 footer{font-size:14px;color:var(--mute)}footer h3{font-size:15px;color:var(--ink);margin:18px 0 4px}footer p{margin:4px 0}
 h2{font-size:20px;margin:0 0 12px;font-weight:600}
@@ -74,11 +75,11 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
+<header class="band"><div class="wrap hd"><img class="logo" src="logo.jpg" alt="Logo Schützengesellschaft „Andreas Hofer“ Fuchsmühl" width="72" height="72"><div>
   <p class="beta">Beta-Version · nur für den vereinsinternen Gebrauch</p>
   <h1 id="name">Schussbild</h1>
-  <p class="meta" id="meta">QR-Code vom Standbildschirm fotografieren oder Text einfügen.</p>
-</div></header>
+  <p class="meta" id="meta">QR-Code vom Standbildschirm fotografieren oder ein Bild hochladen.</p>
+</div></div></header>
 
 <section class="band load"><div class="wrap grid">
   <div>
