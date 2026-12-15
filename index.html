@@ -78,7 +78,7 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
 <body>
 <header class="band"><div class="wrap hd"><img class="logo" src="logo.jpg" alt="Logo Schützengesellschaft „Andreas Hofer“ Fuchsmühl" width="72" height="72"><div>
   <p class="app"><b>Schussbild-App</b> <span class="beta">Beta · nur vereinsintern</span></p>
-  <h1 id="name">Schussbild-App</h1>
+  <h1 id="name">Dein Schussbild</h1>
   <p class="meta" id="meta">QR-Code vom Standbildschirm fotografieren oder ein Bild hochladen.</p>
 </div></div></header>
 
@@ -224,7 +224,7 @@ function serOf(sh){const g=[];sh.forEach(s=>{(g[Math.floor((s.n-1)/SZ())]??=[]).
 function render(){
   const d=st.data;$('res').hidden=!d;if(!d)return;
   const t=T[typeOf(d)],h=d.head,sh=d.shots;
-  $('name').textContent=h.name||'Schussbild-App';
+  $('name').textContent=h.name||'Dein Schussbild';
   const date=h.date.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/,'$1.$2.$3');
   $('meta').innerHTML=[[$('art').value,''],[$('ort').value.trim(),''],[h.disc||t.name,''],[h.info,''],[h.stand,'Stand '],[date+(h.time?', '+h.time:''),'']].filter(x=>x[0]).map(([v,p])=>`<span>${esc(p)}<b>${esc(v)}</b></span>`).join('');
   const zt=sh.reduce((a,s)=>a+s.v,0),ring=sh.reduce((a,s)=>a+Math.floor(s.v),0),ix=sh.filter(s=>s.v>=t.ix-1e-9).length;
