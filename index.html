@@ -121,7 +121,14 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
     <div id="smx" class="ser" hidden style="margin-top:10px;padding:14px;text-align:center">
       <img id="smxImg" alt="Shotmetrix-QR-Code" style="width:100%;max-width:340px;background:#fff;image-rendering:pixelated">
       <div class="tools" style="justify-content:center"><a id="smxOpen" class="btn pri" href="#" target="_blank" rel="noopener">In Shotmetrix öffnen</a><button id="smxSave" type="button">Als Bild speichern</button></div>
-      <p class="small" id="smxNote">Jeder Code kann nur einmal eingelöst werden. Zählt in Shotmetrix fürs eigene Training.</p>
+      <p class="small" id="smxNote"></p>
+      <ul class="chk" style="text-align:left;color:var(--mute)">
+        <li>Jeder Code lässt sich nur einmal einlösen. Danach meldet Shotmetrix „bereits eingelöst“.</li>
+        <li>Zum Speichern im eigenen Konto bei Shotmetrix anmelden. Ansehen geht auch ohne Konto.</li>
+        <li>Das Ergebnis zählt in Shotmetrix für Training, Statistik und Logbuch, nicht für Bestenlisten, Wettkämpfe oder Duelle.</li>
+        <li>Shotmetrix prüft, ob Wert und Trefferlage zusammenpassen. Passt ein Schuss nicht, kann kein Code erzeugt werden.</li>
+        <li>Die Daten werden erst beim Öffnen oder Scannen des Codes an Shotmetrix übertragen, verschlüsselt und nur für Shotmetrix lesbar.</li>
+      </ul>
     </div>
     <div class="chips" id="chips"></div>
     <div class="ser" id="ser"></div>
@@ -280,7 +287,7 @@ async function smxMake(){const d=st.data;if(!d)return;const box=$('smx');
   $('smxImg').src=c.toDataURL('image/png');smxPng=await new Promise(ok=>c.toBlob(ok,'image/png'));
   $('smxOpen').href=url;box.hidden=false;
   if(st.id){const e=await tx('readonly',o=>o.get(st.id));if(e){const was=e.smx;e.smx=Date.now();await tx('readwrite',o=>o.put(e));
-    $('smxNote').textContent=(was?'Achtung: Dieses Ergebnis wurde schon am '+new Date(was).toLocaleDateString('de-DE')+' übergeben. ':'')+'Jeder Code kann nur einmal eingelöst werden. Zählt in Shotmetrix fürs eigene Training.';hist()}}
+    $('smxNote').textContent=(was?'Achtung: Dieses Ergebnis wurde schon am '+new Date(was).toLocaleDateString('de-DE')+' übergeben. ':'')+'';hist()}}
   box.scrollIntoView({block:'nearest'})}
 $('smxBtn').addEventListener('click',()=>smxMake());
 $('smxSave').addEventListener('click',async()=>{if(!smxPng)return;const f=new File([smxPng],'Shotmetrix_'+(st.data?.head.date||'').replace(/\//g,'-')+'.png',{type:'image/png'});
