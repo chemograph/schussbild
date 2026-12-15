@@ -79,7 +79,6 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
 <header class="band"><div class="wrap hd"><img class="logo" src="logo.jpg" alt="Logo Schützengesellschaft „Andreas Hofer“ Fuchsmühl" width="72" height="72"><div>
   <p class="app"><b>Schussbild-App</b> <span class="beta">Beta · nur vereinsintern</span></p>
   <h1 id="name">Dein Schussbild</h1>
-  <p class="meta" id="meta"></p>
 </div></div></header>
 
 <section class="band load"><div class="wrap grid">
@@ -108,7 +107,7 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
     </details>
   </div>
 </div></section>
-<div class="band" id="res" hidden><main class="wrap">
+<div class="band" id="res" hidden><div class="wrap" style="margin-bottom:16px"><h2 id="rname" style="font-size:clamp(24px,4vw,32px);margin:0 0 4px"></h2><p class="meta" id="rmeta"></p></div><main class="wrap">
   <section>
     <div class="tgt"><svg id="t" role="img" aria-label="Schussbild auf der Scheibe"></svg></div>
     <div class="tools">
@@ -226,9 +225,9 @@ function serOf(sh){const g=[];sh.forEach(s=>{(g[Math.floor((s.n-1)/SZ())]??=[]).
 function render(){
   const d=st.data;$('res').hidden=!d;if(!d)return;
   const t=T[typeOf(d)],h=d.head,sh=d.shots;
-  $('name').textContent=h.name||'Dein Schussbild';
+  const us=x=>String(x).replace(/_/g,' ');$('rname').textContent=us(h.name||'Schussbild');
   const date=h.date.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/,'$1.$2.$3');
-  $('meta').innerHTML=[[$('art').value,''],[$('ort').value.trim(),''],[h.disc||t.name,''],[h.info,''],[h.stand,'Stand '],[date+(h.time?', '+h.time:''),'']].filter(x=>x[0]).map(([v,p])=>`<span>${esc(p)}<b>${esc(v)}</b></span>`).join('');
+  $('rmeta').innerHTML=[[$('art').value,''],[$('ort').value.trim(),''],[us(h.disc||t.name),''],[us(h.info),''],[h.stand,'Stand '],[date+(h.time?', '+h.time:''),'']].filter(x=>x[0]).map(([v,p])=>`<span>${esc(p)}<b>${esc(v)}</b></span>`).join('');
   const zt=sh.reduce((a,s)=>a+s.v,0),ring=sh.reduce((a,s)=>a+Math.floor(s.v),0),ix=sh.filter(s=>s.v>=t.ix-1e-9).length;
   const best=sh.length?sh.reduce((a,s)=>s.r<a.r?s:a):null;
   const wm=$('wert').value,Z=wm==='zt'||(wm==='auto'&&/auflage/i.test(h.disc+' '+h.info));
