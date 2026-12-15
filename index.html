@@ -89,7 +89,7 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
       <button id="live" class="pri" type="button">QR-Code fotografieren</button>
       <label class="btn" for="file">Bild hochladen<input id="file" type="file" accept="image/*"></label>
     </div>
-    <p class="small">„QR-Code fotografieren“ öffnet die Kamera und erkennt den Code automatisch. Mit „Bild hochladen“ nimmst du einen QR-Code, den du vorher fotografiert hast. Funktioniert nur mit den QR-Codes der Stände der SG „Andreas Hofer“ Fuchsmühl. Alles bleibt im Handy.</p>
+    <p class="small">„QR-Code fotografieren“ öffnet die Kamera und erkennt den Code automatisch. Mit „Bild hochladen“ nimmst du ein Foto, das du vorher vom QR-Code aufgenommen hast. Es muss der QR-Code eines Stands der SG „Andreas Hofer“ Fuchsmühl sein, andere QR-Codes funktionieren nicht. Alles bleibt im Handy.</p>
     <h2 style="margin-top:24px">Angaben</h2>
     <label class="f">Art<select id="art"><option>Wettkampf</option><option>Training</option></select></label>
     <label class="f">Ort<input id="ort" type="text" placeholder="z. B. Schützenhaus Fuchsmühl" style="font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px"></label>
@@ -325,7 +325,7 @@ $('file').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;info('Lese QR-Code …');
   const img=new Image();img.src=URL.createObjectURL(f);
   try{await img.decode();const txt=await decodeImg(img);
-    if(txt)load(txt,'QR-Code gelesen');else info('Kein QR-Code erkannt. Näher ran, gerade halten, Spiegelungen vermeiden.',true);
+    if(txt&&!/<Sh>/i.test(txt))info('Das ist kein QR-Code von einem Stand der SG „Andreas Hofer“ Fuchsmühl.',true);else if(txt)load(txt,'QR-Code gelesen');else info('Kein QR-Code erkannt. Näher ran, gerade halten, Spiegelungen vermeiden.',true);
   }catch(err){info(err.message,true)}finally{URL.revokeObjectURL(img.src);e.target.value=''}
 });
 let stream=null,loop=0;
