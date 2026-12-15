@@ -116,6 +116,12 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
   </section>
   <section>
     <div class="figs" id="figs"></div>
+    <div class="tools"><button id="smxBtn" type="button">An Shotmetrix übergeben</button></div>
+    <div id="smx" class="ser" hidden style="margin-top:10px;padding:14px;text-align:center">
+      <img id="smxImg" alt="Shotmetrix-QR-Code" style="width:100%;max-width:340px;background:#fff;image-rendering:pixelated">
+      <div class="tools" style="justify-content:center"><a id="smxOpen" class="btn pri" href="#" target="_blank" rel="noopener">In Shotmetrix öffnen</a><button id="smxSave" type="button">Als Bild speichern</button></div>
+      <p class="small" id="smxNote">Jeder Code kann nur einmal eingelöst werden. Zählt in Shotmetrix fürs eigene Training.</p>
+    </div>
     <div class="chips" id="chips"></div>
     <div class="ser" id="ser"></div>
     <p id="info"></p>
@@ -129,6 +135,8 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
 
 <script src="zxing-reader.js"></script>
 <script src="jsQR.js"></script>
+<script src="qrcode-generator.js"></script>
+<script type="module">import{qrCodeUrl}from"./shotmetrix-qrcode.mjs";window.smxUrl=qrCodeUrl;</script>
 <script>
 {
 
@@ -222,7 +230,7 @@ async function save(text){const all=await tx('readonly',o=>o.getAll());const old
 async function hist(){let all=[];try{all=await tx('readonly',o=>o.getAll())}catch(e){$('hist').innerHTML='<p class="small">Speicher nicht verfügbar.</p>';return}
   all.sort((a,b)=>b.saved-a.saved);
   $('hist').innerHTML=all.map(e=>{let h={},n=0,r=0;try{const d=parse(e.text);h=d.head;n=d.shots.length;r=d.shots.reduce((a,s)=>a+Math.floor(s.v),0)}catch(x){}
-    return `<div class="hrow${e.id===st.id?' cur':''}"><div><b>${esc((h.date||'').replace(/\//g,'.'))} · ${esc(h.disc||'?')}</b><small>${esc(e.art||'')}${e.ort?', '+esc(e.ort):''} · ${n} Schuss · ${r} Ringe</small></div><button type="button" data-o="${e.id}">Öffnen</button><button type="button" data-d="${e.id}">Löschen</button></div>`}).join('')||'<p class="small">Noch keine Ergebnisse gespeichert. Jeder Scan wird automatisch hier abgelegt.</p>'}
+    return `<div class="hrow${e.id===st.id?' cur':''}"><div><b>${esc((h.date||'').replace(/\//g,'.'))} · ${esc(h.disc||'?')}</b><small>${esc(e.art||'')}${e.ort?', '+esc(e.ort):''} · ${n} Schuss · ${r} Ringe${e.smx?' · an Shotmetrix übergeben':''}</small></div><button type="button" data-o="${e.id}">Öffnen</button><button type="button" data-d="${e.id}">Löschen</button></div>`}).join('')||'<p class="small">Noch keine Ergebnisse gespeichert. Jeder Scan wird automatisch hier abgelegt.</p>'}
 $('hist').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.o){const e=await tx('readonly',o=>o.get(+b.dataset.o));if(!e)return;$('art').value=e.art||'Wettkampf';$('ort').value=e.ort||'';$('sz').value=String(e.sz||10);st.id=e.id;load(e.text,'Gespeichertes Ergebnis',true)}
   if(b.dataset.d){if(b.dataset.c){await tx('readwrite',o=>o.delete(+b.dataset.d));if(st.id===+b.dataset.d){st.id=null;st.data=null;render()}hist()}else{b.dataset.c=1;b.textContent='Wirklich?';b.classList.add('pri');setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Löschen';b.classList.remove('pri')}},4000)}}});
@@ -240,9 +248,31 @@ $('rst').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.targ
     hist();info(k+' Ergebnisse aus der Sicherung übernommen'+(j.entries.length-k?', '+(j.entries.length-k)+' waren schon vorhanden.':'.'))}
   catch(e){info('Sicherung konnte nicht geladen werden: '+e.message,true)}});
 bakNote();
+// Shotmetrix-Übergabe (offizieller Encoder von Shotmetrix, verschlüsselt im Handy)
+const SMX_KEY='G6bDi6iNtkyrkAsv+upJPQxE9Vj2jY6BEhSX5weZIB8=';let smxPng=null;
+function smxDisc(d){const lp=typeOf(d)==='LP',auf=/auflage/i.test(d.head.disc+' '+d.head.info);return(lp?3:1)+(auf?1:0)}
+function smxTime(h){const m=h.date.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/),t=(h.time||'0:0:0').split(':').map(Number);return m?new Date(+m[3],m[2]-1,+m[1],t[0]||0,t[1]||0,t[2]||0):new Date()}
+async function smxMake(){const d=st.data;if(!d)return;const box=$('smx');
+  if(!window.smxUrl){info('Shotmetrix-Baustein noch nicht geladen, bitte kurz warten.',true);return}
+  const wm=$('wert').value,Z=wm==='zt'||(wm==='auto'&&/auflage/i.test(d.head.disc+' '+d.head.info));
+  let url;try{url=await smxUrl({publicKey:SMX_KEY,discipline:smxDisc(d),decimal:Z,time:smxTime(d.head),
+    shots:d.shots.map(s=>{const[x,y]=xy(s);return{x:+x.toFixed(2),y:+(-y).toFixed(2),value:s.v}})})}
+  catch(e){info('Shotmetrix-Code nicht möglich: '+e.message.replace(/^shot (\d+)/,'Schuss $1').replace('value does not match the position','Wert passt nicht zur Trefferlage (Daten der Anzeige prüfen)'),true);return}
+  const q=qrcode(0,'L');const P='https://shotmetrix.com/api/qrcode/';q.addData(P,'Byte');q.addData(url.slice(P.length),'Alphanumeric');q.make();
+  const n=q.getModuleCount(),k=8,c=document.createElement('canvas');c.width=c.height=(n+8)*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let col=0;col<n;col++)if(q.isDark(r,col))g.fillRect((col+4)*k,(r+4)*k,k,k);
+  $('smxImg').src=c.toDataURL('image/png');smxPng=await new Promise(ok=>c.toBlob(ok,'image/png'));
+  $('smxOpen').href=url;box.hidden=false;
+  if(st.id){const e=await tx('readonly',o=>o.get(st.id));if(e){const was=e.smx;e.smx=Date.now();await tx('readwrite',o=>o.put(e));
+    $('smxNote').textContent=(was?'Achtung: Dieses Ergebnis wurde schon am '+new Date(was).toLocaleDateString('de-DE')+' übergeben. ':'')+'Jeder Code kann nur einmal eingelöst werden. Zählt in Shotmetrix fürs eigene Training.';hist()}}
+  box.scrollIntoView({block:'nearest'})}
+$('smxBtn').addEventListener('click',()=>smxMake());
+$('smxSave').addEventListener('click',async()=>{if(!smxPng)return;const f=new File([smxPng],'Shotmetrix_'+(st.data?.head.date||'').replace(/\//g,'-')+'.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove()});
 function info(m,err){const e=$('info');e.textContent=m;e.className=err?'err':''}
 function load(text,src,noSave){
-  try{const d=parse(text);st={...st,data:d,ser:-1,sel:-1};st.txt=text.trim();render();
+  try{const d=parse(text);st={...st,data:d,ser:-1,sel:-1};$('smx').hidden=true;st.txt=text.trim();render();
     if(src)info(src+' – '+d.shots.length+' Schuss geladen.');
     if(!noSave)save(text.trim()).catch(()=>{});
     $('t').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});

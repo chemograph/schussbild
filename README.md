@@ -30,3 +30,7 @@ Neue Versionen kommen automatisch. Falls eine Änderung nicht erscheint: App ein
 ## Daten
 
 Alles läuft im Handy. Fotos und Ergebnisse werden nicht hochgeladen. Jeder Scan wird unter „Meine Ergebnisse“ dauerhaft auf dem Handy gespeichert (IndexedDB) und kann dort wieder geöffnet oder gelöscht werden. Achtung: Wer die App deinstalliert oder die Browserdaten löscht, löscht auch die gespeicherten Ergebnisse. Deshalb gibt es „Sicherung speichern“ (Datei teilen, z. B. nach Google Drive, oder in Downloads ablegen) und „Sicherung laden“, das die Ergebnisse aus so einer Datei wiederherstellt, auch auf einem neuen Handy. Daten können auch per Link übergeben werden: `https://chemograph.github.io/schussbild/#<H>…</H><Sh>…</Sh>` (URL-kodiert).
+
+## Übergabe an Shotmetrix
+
+Bei jedem Ergebnis erzeugt „An Shotmetrix übergeben“ einen Shotmetrix-QR-Code (offizielles Format, [Shotmetrix-QRCode](https://github.com/shotmetrix/Shotmetrix-QRCode), Apache 2.0, siehe `LICENSE-shotmetrix-qrcode.txt`). Die Daten werden im Handy für Shotmetrix verschlüsselt, ohne eigenen Server. Den Code kann man direkt öffnen oder als Bild speichern; jeder Code lässt sich einmal einlösen. Shotmetrix prüft, ob Wert und Trefferlage zusammenpassen. Diese App erzeugt QR-Codes im Shotmetrix-Format, sie ist kein Produkt von Shotmetrix.
