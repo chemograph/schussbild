@@ -90,7 +90,7 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
     </div>
     <p class="small">„QR-Code fotografieren“ öffnet die Kamera und erkennt den Code automatisch. Mit „Bild hochladen“ nimmst du ein Foto, das du vorher vom QR-Code aufgenommen hast. Es muss der QR-Code eines Stands der SG „Andreas Hofer“ Fuchsmühl sein, andere QR-Codes funktionieren nicht. Alles bleibt im Handy.</p>
     <h2 style="margin-top:24px">Angaben</h2>
-    <label class="f">Art<select id="art"><option>Wettkampf</option><option>Training</option></select></label>
+    <label class="f">Art<select id="art"><option>Training</option><option>Rundenwettkampf</option><option>Meisterschaft</option><option value="Wettkampf">Sonstiger Wettkampf</option></select></label>
     <label class="f">Ort<input id="ort" type="text" placeholder="z. B. Schützenhaus Fuchsmühl" style="font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px"></label>
     <label class="f">Schuss pro Serie<select id="sz"><option>10</option><option>5</option><option>20</option><option>15</option></select></label>
   </div>
@@ -136,7 +136,7 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
     <p id="info"></p>
   </section>
 </main></div>
-<section class="band"><div class="wrap"><h2>Meine Ergebnisse</h2><div class="chips" id="hf"><button type="button" data-f="" class="on">Alle</button><button type="button" data-f="Wettkampf">Wettkampf</button><button type="button" data-f="Training">Training</button><select id="hd" aria-label="Disziplin"><option value="">Alle Disziplinen</option></select></div><div class="ser" id="hist"></div><div class="tools"><button id="bak" type="button">Sicherung speichern</button><label class="btn" for="rst">Sicherung laden<input id="rst" type="file" accept=".json,application/json"></label></div>
+<section class="band"><div class="wrap"><h2>Meine Ergebnisse</h2><div class="chips" id="hf"><button type="button" data-f="" class="on">Alle</button><button type="button" data-f="Training">Training</button><button type="button" data-f="Rundenwettkampf">RWK</button><button type="button" data-f="Meisterschaft">Meisterschaft</button><button type="button" data-f="Wettkampf">Sonstige</button><select id="hd" aria-label="Disziplin"><option value="">Alle Disziplinen</option></select></div><div class="ser" id="hist"></div><div class="tools"><button id="bak" type="button">Sicherung speichern</button><label class="btn" for="rst">Sicherung laden<input id="rst" type="file" accept=".json,application/json"></label></div>
 <p class="small" id="bakInfo">Die Ergebnisse liegen im Speicher der App auf diesem Handy. Beim Löschen der Browserdaten oder Neuinstallieren gehen sie verloren. Darum ab und zu „Sicherung speichern“ und die Datei z. B. in Google Drive oder Downloads ablegen.</p></div></section>
 
 
