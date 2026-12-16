@@ -136,7 +136,7 @@ ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
     <p id="info"></p>
   </section>
 </main></div>
-<section class="band"><div class="wrap"><h2>Meine Ergebnisse</h2><div class="ser" id="hist"></div><div class="tools"><button id="bak" type="button">Sicherung speichern</button><label class="btn" for="rst">Sicherung laden<input id="rst" type="file" accept=".json,application/json"></label></div>
+<section class="band"><div class="wrap"><h2>Meine Ergebnisse</h2><div class="chips" id="hf"><button type="button" data-f="" class="on">Alle</button><button type="button" data-f="Wettkampf">Wettkampf</button><button type="button" data-f="Training">Training</button></div><div class="ser" id="hist"></div><div class="tools"><button id="bak" type="button">Sicherung speichern</button><label class="btn" for="rst">Sicherung laden<input id="rst" type="file" accept=".json,application/json"></label></div>
 <p class="small" id="bakInfo">Die Ergebnisse liegen im Speicher der App auf diesem Handy. Beim Löschen der Browserdaten oder Neuinstallieren gehen sie verloren. Darum ab und zu „Sicherung speichern“ und die Datei z. B. in Google Drive oder Downloads ablegen.</p></div></section>
 
 
@@ -254,9 +254,10 @@ navigator.storage?.persist?.().catch(()=>{});
 async function save(text){const all=await tx('readonly',o=>o.getAll());const old=all.find(e=>e.text===text);
   const e={...(old||{saved:Date.now()}),text,art:$('art').value,ort:$('ort').value.trim(),sz:SZ()};const id=await tx('readwrite',o=>o.put(e));st.id=old?old.id:id;hist()}
 async function hist(){let all=[];try{all=await tx('readonly',o=>o.getAll())}catch(e){$('hist').innerHTML='<p class="small">Speicher nicht verfügbar.</p>';return}
-  all.sort((a,b)=>b.saved-a.saved);
+  all.sort((a,b)=>b.saved-a.saved);const hf=window.HF||'';const n0=all.length;if(hf)all=all.filter(e=>(e.art||'Wettkampf')===hf);
   $('hist').innerHTML=all.map(e=>{let h={},n=0,r=0;try{const d=parse(e.text);h=d.head;n=d.shots.length;r=d.shots.reduce((a,s)=>a+Math.floor(s.v),0)}catch(x){}
-    return `<div class="hrow${e.id===st.id?' cur':''}"><div><b>${esc((h.date||'').replace(/\//g,'.'))} · ${esc(h.disc||'?')}</b><small>${esc(e.art||'')}${e.ort?', '+esc(e.ort):''} · ${n} Schuss · ${r} Ringe${e.smx?' · an Shotmetrix übergeben':''}</small></div><button type="button" data-o="${e.id}">Öffnen</button><button type="button" data-d="${e.id}">Löschen</button></div>`}).join('')||'<p class="small">Noch keine Ergebnisse gespeichert. Jeder Scan wird automatisch hier abgelegt.</p>'}
+    return `<div class="hrow${e.id===st.id?' cur':''}"><div><b>${esc((h.date||'').replace(/\//g,'.'))} · ${esc(h.disc||'?')}</b><small>${esc(e.art||'')}${e.ort?', '+esc(e.ort):''} · ${n} Schuss · ${r} Ringe${e.smx?' · an Shotmetrix übergeben':''}</small></div><button type="button" data-o="${e.id}">Öffnen</button><button type="button" data-d="${e.id}">Löschen</button></div>`}).join('')||(n0&&hf?'<p class="small">Keine Ergebnisse unter „'+hf+'“.</p>':'<p class="small">Noch keine Ergebnisse gespeichert. Jeder Scan wird automatisch hier abgelegt.</p>')}
+$('hf').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;window.HF=b.dataset.f;for(const x of $('hf').children)x.classList.toggle('on',x===b);hist()});
 $('hist').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.o){const e=await tx('readonly',o=>o.get(+b.dataset.o));if(!e)return;$('art').value=e.art||'Wettkampf';$('ort').value=e.ort||'';$('sz').value=String(e.sz||10);st.id=e.id;load(e.text,'Gespeichertes Ergebnis',true)}
   if(b.dataset.d){if(b.dataset.c){await tx('readwrite',o=>o.delete(+b.dataset.d));if(st.id===+b.dataset.d){st.id=null;st.data=null;render()}hist()}else{b.dataset.c=1;b.textContent='Wirklich?';b.classList.add('pri');setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Löschen';b.classList.remove('pri')}},4000)}}});
