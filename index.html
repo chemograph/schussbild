@@ -217,7 +217,7 @@ function drawTarget(){
   const br=t.bullet/2,last=d?d.shots.length:0;
   shown.forEach(s=>{const[x,y]=xy(s),isL=s.n===last,isS=s.n===st.sel;
     o+=`<g data-n="${s.n}"><circle cx="${x}" cy="${y}" r="${br}" fill="${isL||isS?'#d62828':'#ffcc00'}" fill-opacity=".75" stroke="${isS?'#fff':'#141414'}" stroke-width="${Math.max(lw*1.4,br*0.08)}"/>`;
-    if(st.nums||isL||isS)o+=`<text x="${x}" y="${y}" font-size="${br*0.95}" text-anchor="middle" dominant-baseline="central" fill="#141414" font-weight="600">${s.n}</text>`;
+    if(st.nums||st.ser>=0||isL||isS)o+=`<text x="${x}" y="${y}" font-size="${br*0.95}" text-anchor="middle" dominant-baseline="central" fill="#141414" font-weight="600">${s.n}</text>`;
     o+='</g>';});
   svg.setAttribute('viewBox',`${-R} ${-R} ${2*R} ${2*R}`);svg.innerHTML=o;
 }
