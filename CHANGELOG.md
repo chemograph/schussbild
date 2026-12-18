@@ -1,9 +1,5 @@
 # Versionshinweise
 
-## 0.9.1 Beta – 18.12.2026
-- Impressum: Anbieter ist jetzt Christoph Schröck (Privatanschrift) statt des Vereins
-- Datenschutz: Christoph Schröck als Verantwortlicher
-
 ## 0.9 Beta – 15.12.2026
 - Vereinslogo, Farben im Vereinsgrün, Logo als App-Icon, Name „Schussbild-App“
 - Übergabe an Shotmetrix per QR-Code (optional, auf Knopfdruck)
