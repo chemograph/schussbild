@@ -1,0 +1,43 @@
+name: Termine aus Google Kalender holen
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/termine.yml", ".github/scripts/termine.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: termine
+
+jobs:
+  termine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install icalendar==7.3.3 recurring-ical-events==3.10.3
+      - name: Termine holen
+        run: |
+          git fetch --depth 1 origin termine && git show FETCH_HEAD:termine.json > "$RUNNER_TEMP/alt.json" || true
+          python .github/scripts/termine.py "$RUNNER_TEMP/termine.json" "$RUNNER_TEMP/alt.json"
+      - name: Im Zweig „termine“ ablegen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin termine; then
+            git switch -C termine FETCH_HEAD
+          else
+            git switch --orphan termine
+          fi
+          cp "$RUNNER_TEMP/termine.json" termine.json
+          git add termine.json
+          git diff --cached --quiet || git commit -m "Termine $(TZ=Europe/Berlin date '+%d.%m.%Y %H:%M')"
+          git push origin termine

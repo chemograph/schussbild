@@ -31,6 +31,10 @@ Neue Versionen kommen automatisch. Falls eine Änderung nicht erscheint: App ein
 
 Alles läuft im Handy. Fotos und Ergebnisse werden nicht hochgeladen. Jeder Scan wird unter „Meine Ergebnisse“ dauerhaft auf dem Handy gespeichert (IndexedDB) und kann dort wieder geöffnet oder gelöscht werden. Achtung: Wer die App deinstalliert oder die Browserdaten löscht, löscht auch die gespeicherten Ergebnisse. Deshalb gibt es „Sicherung speichern“ (Datei teilen, z. B. nach Google Drive, oder in Downloads ablegen) und „Sicherung laden“, das die Ergebnisse aus so einer Datei wiederherstellt, auch auf einem neuen Handy. Daten können auch per Link übergeben werden: `https://chemograph.github.io/schussbild/#<H>…</H><Sh>…</Sh>` (URL-kodiert).
 
+## Kalender
+
+Der Bereich „Kalender“ (`#kalender`) zeigt die Termine aus den öffentlichen Google-Kalendern des Vereins. Ein GitHub-Workflow (`.github/workflows/termine.yml`) holt sie stündlich und legt sie als `termine.json` im Zweig `termine` ab, von dort lädt sie die App. Geändert werden Termine nur in Google Kalender. „[HEIM]“ oder „[AUSWÄRTS]“ im Titel entscheidet, ob das Haus belegt ist, „entfällt“ im Titel gibt es wieder frei.
+
 ## Übergabe an Shotmetrix
 
 Bei jedem Ergebnis erzeugt „An Shotmetrix übergeben“ einen Shotmetrix-QR-Code (offizielles Format, [Shotmetrix-QRCode](https://github.com/shotmetrix/Shotmetrix-QRCode), Apache 2.0, siehe `LICENSE-shotmetrix-qrcode.txt`). Die Daten werden im Handy für Shotmetrix verschlüsselt, ohne eigenen Server. Den Code kann man direkt öffnen oder als Bild speichern; jeder Code lässt sich einmal einlösen. Shotmetrix prüft, ob Wert und Trefferlage zusammenpassen. Diese App erzeugt QR-Codes im Shotmetrix-Format, sie ist kein Produkt von Shotmetrix.
