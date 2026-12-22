@@ -1,0 +1,873 @@
+{
+ "stand": "2026-12-22T12:48+01:00",
+ "fehlt": [
+  "LP Auflage",
+  "Training",
+  "Jugend"
+ ],
+ "kalender": {
+  "LG 1": [
+   {
+    "summary": "[AUSWÄRTS] LG 1 · Wettkampftag in Oberhinkofen (Gastgeber Laaber)",
+    "description": "LG Oberpfalzliga, 1. Wettkampftag: 10:00 gegen SG Wilhelm Tell Laaber 1, 13:30 gegen SSG Weiherhammer 1. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Gaustand Höhenhof, Höhenhof 15, 93083 Oberhinkofen",
+    "start": {
+     "dateTime": "2026-10-04T10:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-10-04T15:00:00+02:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 1 · Wettkampftag in Waldthurn",
+    "description": "LG Oberpfalzliga, 2. Wettkampftag: 11:30 gegen Freischütz Zeitlarn 1, 15:00 gegen SV 1956 Waldthurn 1. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenhaus Waldthurn, Am Schützenhaus 1, 92727 Waldthurn",
+    "start": {
+     "dateTime": "2026-10-25T11:30:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-10-25T16:30:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 1 · Wettkampftag in Oberlind",
+    "description": "LG Oberpfalzliga, 3. Wettkampftag: 11:30 gegen Altbachschützen Hausen 1, 15:00 gegen St. Thomas Oberlind 1. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenheim, Brucknergasse 4, 92648 Vohenstrauß",
+    "start": {
+     "dateTime": "2026-11-22T11:30:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-22T16:30:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 1 · Wettkampftag in Oberhinkofen (Gastgeber Laaber)",
+    "description": "LG Oberpfalzliga, 4. Wettkampftag: 11:30 gegen SSG Weiherhammer 1, 13:30 gegen Drei Tannen Lehen 1. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Gaustand Höhenhof, Höhenhof 15, 93083 Oberhinkofen",
+    "start": {
+     "dateTime": "2026-12-13T11:30:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-12-13T15:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 1 · Wettkampftag in Zeitlarn",
+    "description": "LG Oberpfalzliga, 5. Wettkampftag: 10:00 gegen Freischütz Zeitlarn 1, 13:30 gegen SV 1956 Waldthurn 1. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Gemeindezentrum, Lauber Str. 1, 93197 Zeitlarn",
+    "start": {
+     "dateTime": "2027-01-24T10:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-01-24T15:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 1 · Wettkampftag in Weiden (Gastgeber Weiherhammer)",
+    "description": "LG Oberpfalzliga, 6. Wettkampftag: 10:00 gegen St. Thomas Oberlind 1, 12:30 gegen Altbachschützen Hausen 1. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Kgl. priv. FSG Weiden 1507, Hetzenrichter Weg 20, 92637 Weiden",
+    "start": {
+     "dateTime": "2027-03-14T10:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-03-14T14:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 1 · Wettkampftag Oberpfalzliga",
+    "description": "LG Oberpfalzliga, 7. Wettkampftag: 10:00 gegen SG Wilhelm Tell Laaber 1, 15:00 gegen Drei Tannen Lehen 1. Alle Mannschaften der Liga schießen in Fuchsmühl, Stände ganztägig belegt. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-04-04T10:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2027-04-04T16:30:00+02:00"
+    }
+   }
+  ],
+  "LG 2": [
+   {
+    "summary": "[HEIM] LG 2 · gegen SG 1925 Moosbach 1",
+    "description": "LG Bezirksliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-10-09T20:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-10-09T22:00:00+02:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 2 · gegen St. Thomas Oberlind 2",
+    "description": "LG Bezirksliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-11-06T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-06T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 2 · bei SV 1861 Wildenau 1",
+    "description": "LG Bezirksliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenhaus Wildenau, Schützenstr. 6, 95703 Plößberg",
+    "start": {
+     "dateTime": "2026-11-20T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-20T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 2 · gegen Eichenlaub Neustadt 1",
+    "description": "LG Bezirksliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-12-04T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-12-04T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 2 · bei SG Grünthal Liebenstein 1",
+    "description": "LG Bezirksliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenheim, Liebenstein 12, 95703 Plößberg",
+    "start": {
+     "dateTime": "2026-12-18T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-12-18T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 2 · bei SV 1956 Waldthurn 2",
+    "description": "LG Bezirksliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenhaus Waldthurn, Am Schützenhaus 1, 92727 Waldthurn",
+    "start": {
+     "dateTime": "2027-01-15T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-01-15T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 2 · bei SG 1925 Moosbach 1",
+    "description": "LG Bezirksliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "SG 1925 Moosbach, Schulstr. 12, 92709 Moosbach",
+    "start": {
+     "dateTime": "2027-01-30T19:30:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-01-30T21:30:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 2 · bei St. Thomas Oberlind 2",
+    "description": "LG Bezirksliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenheim, Brucknergasse 4, 92648 Vohenstrauß",
+    "start": {
+     "dateTime": "2027-02-26T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-02-26T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 2 · gegen SV 1861 Wildenau 1",
+    "description": "LG Bezirksliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-03-12T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-03-12T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 2 · bei Eichenlaub Neustadt 1",
+    "description": "LG Bezirksliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenheim, Bergmühlweg 15, 92660 Neustadt",
+    "start": {
+     "dateTime": "2027-04-09T20:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2027-04-09T22:00:00+02:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 2 · gegen SG Grünthal Liebenstein 1",
+    "description": "LG Bezirksliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-04-23T20:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2027-04-23T22:00:00+02:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 2 · gegen SV 1956 Waldthurn 2",
+    "description": "LG Bezirksliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-05-07T20:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2027-05-07T22:00:00+02:00"
+    }
+   }
+  ],
+  "LG 3": [
+   {
+    "summary": "[HEIM] LG 3 · gegen SG Tirschenreuth 2",
+    "description": "LG Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-10-09T20:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-10-09T22:00:00+02:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 3 · bei SV Schönhaid 1",
+    "description": "LG Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber SV Schönhaid 1",
+    "start": {
+     "dateTime": "2026-10-21T20:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-10-21T22:00:00+02:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 3 · gegen SV Hundsbach 1",
+    "description": "LG Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-11-06T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-06T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 3 · bei SV Wondreb 1",
+    "description": "LG Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber SV Wondreb 1",
+    "start": {
+     "dateTime": "2026-11-20T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-20T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 3 · gegen SV Wildenau 3",
+    "description": "LG Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-12-04T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-12-04T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 3 · bei SG Tirschenreuth 2",
+    "description": "LG Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber SG Tirschenreuth 2",
+    "start": {
+     "dateTime": "2027-01-15T19:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-01-15T21:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 3 · gegen SV Schönhaid 1",
+    "description": "LG Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-01-29T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-01-29T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 3 · bei SV Hundsbach 1",
+    "description": "LG Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber SV Hundsbach 1",
+    "start": {
+     "dateTime": "2027-02-12T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-02-12T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 3 · gegen SV Wondreb 1",
+    "description": "LG Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-02-26T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-02-26T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 3 · bei SV Wildenau 3",
+    "description": "LG Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenhaus Wildenau, Schützenstr. 6, 95703 Plößberg",
+    "start": {
+     "dateTime": "2027-03-12T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-03-12T22:00:00+01:00"
+    }
+   }
+  ],
+  "LG 4": [
+   {
+    "summary": "[HEIM] LG 4 · gegen SV Groschlattengrün 2",
+    "description": "LG A-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-10-09T19:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-10-09T21:00:00+02:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 4 · bei SV Griesbach 3",
+    "description": "LG A-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber SV Griesbach 3",
+    "start": {
+     "dateTime": "2026-10-23T20:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-10-23T22:00:00+02:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 4 · gegen SV Wildenau 4",
+    "description": "LG A-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-11-06T19:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-06T21:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 4 · bei SV Mähring 3",
+    "description": "LG A-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber SV Mähring 3",
+    "start": {
+     "dateTime": "2026-11-20T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-20T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 4 · gegen SV Hundsbach 2",
+    "description": "LG A-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-12-04T19:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-12-04T21:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 4 · bei SV Groschlattengrün 2",
+    "description": "LG A-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenheim, Dorfstr. 1a, 95701 Groschlattengrün",
+    "start": {
+     "dateTime": "2027-01-15T19:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-01-15T21:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 4 · gegen SV Griesbach 3",
+    "description": "LG A-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-01-29T19:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-01-29T21:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 4 · bei SV Wildenau 4",
+    "description": "LG A-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenhaus Wildenau, Schützenstr. 6, 95703 Plößberg",
+    "start": {
+     "dateTime": "2027-02-12T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-02-12T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 4 · gegen SV Mähring 3",
+    "description": "LG A-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-02-26T19:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-02-26T21:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 4 · bei SV Hundsbach 2",
+    "description": "LG A-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber SV Hundsbach 2",
+    "start": {
+     "dateTime": "2027-03-12T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-03-12T22:00:00+01:00"
+    }
+   }
+  ],
+  "LG 5": [
+   {
+    "summary": "[HEIM] LG 5 · gegen SV Wildenau 5",
+    "description": "LG B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-10-16T20:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-10-16T22:00:00+02:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 5 · bei SG Liebenstein 3",
+    "description": "LG B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenheim, Liebenstein 12, 95703 Plößberg",
+    "start": {
+     "dateTime": "2026-10-30T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-10-30T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 5 · gegen SV Mähring 4",
+    "description": "LG B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-11-13T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-13T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 5 · bei SV Schönhaid 2",
+    "description": "LG B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber SV Schönhaid 2",
+    "start": {
+     "dateTime": "2026-11-27T19:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-27T21:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 5 · bei SV Pechbrunn 1",
+    "description": "LG B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber SV Pechbrunn 1",
+    "start": {
+     "dateTime": "2026-12-11T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-12-11T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 5 · bei SV Wildenau 5",
+    "description": "LG B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenhaus Wildenau, Schützenstr. 6, 95703 Plößberg",
+    "start": {
+     "dateTime": "2027-01-22T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-01-22T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 5 · gegen SG Liebenstein 3",
+    "description": "LG B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-02-05T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-02-05T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LG 5 · bei SV Mähring 4",
+    "description": "LG B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber SV Mähring 4",
+    "start": {
+     "dateTime": "2027-02-19T19:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-02-19T21:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 5 · gegen SV Schönhaid 2",
+    "description": "LG B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-03-05T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-03-05T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LG 5 · gegen SV Pechbrunn 1",
+    "description": "LG B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-03-19T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-03-19T22:00:00+01:00"
+    }
+   }
+  ],
+  "LP 1": [
+   {
+    "summary": "[HEIM] LP 1 · gegen In Treue fest Gebhardsreuth 1",
+    "description": "LP Bezirksoberliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-10-16T20:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-10-16T22:00:00+02:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 1 · bei SV Ringelstein Ottengrün 1",
+    "description": "LP Bezirksoberliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenheim bei der kleinen Kappl, Ottengrün",
+    "start": {
+     "dateTime": "2026-10-26T19:30:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-10-26T21:30:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LP 1 · gegen St. Thomas Oberlind 1",
+    "description": "LP Bezirksoberliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-11-13T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-13T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 1 · bei SV Groschlattengrün 1",
+    "description": "LP Bezirksoberliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenheim, Dorfstr. 1a, 95701 Groschlattengrün",
+    "start": {
+     "dateTime": "2026-11-25T19:30:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-25T21:30:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LP 1 · gegen SV Luhetal Kaimling 1",
+    "description": "LP Bezirksoberliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-12-11T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-12-11T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 1 · bei In Treue fest Gebhardsreuth 1",
+    "description": "LP Bezirksoberliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Gasthaus Schwabl, Gebhardsreuth 8, 92709 Moosbach",
+    "start": {
+     "dateTime": "2027-01-22T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-01-22T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LP 1 · gegen SV Ringelstein Ottengrün 1",
+    "description": "LP Bezirksoberliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-02-19T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-02-19T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 1 · bei St. Thomas Oberlind 1",
+    "description": "LP Bezirksoberliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenheim, Brucknergasse 4, 92648 Vohenstrauß",
+    "start": {
+     "dateTime": "2027-03-05T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-03-05T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LP 1 · gegen SV Groschlattengrün 1",
+    "description": "LP Bezirksoberliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-03-19T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-03-19T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 1 · bei SV Luhetal Kaimling 1",
+    "description": "LP Bezirksoberliga Nord, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenheim (Feuerwehrhaus), Schafhüttenweg 5, 92648 Kaimling",
+    "start": {
+     "dateTime": "2027-04-02T20:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2027-04-02T22:00:00+02:00"
+    }
+   }
+  ],
+  "LP 2": [
+   {
+    "summary": "[HEIM] LP 2 · gegen Kgl. priv. SG Waldsassen 2",
+    "description": "LP Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-10-07T19:30:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-10-07T21:30:00+02:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 2 · bei SG Liebenstein 1",
+    "description": "LP Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenheim, Liebenstein 12, 95703 Plößberg",
+    "start": {
+     "dateTime": "2026-10-21T20:30:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-10-21T22:30:00+02:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LP 2 · gegen SV Großensees 1",
+    "description": "LP Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-11-04T19:30:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-04T21:30:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 2 · bei SV Wildenau 1",
+    "description": "LP Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenhaus Wildenau, Schützenstr. 6, 95703 Plößberg",
+    "start": {
+     "dateTime": "2026-11-18T20:30:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-18T22:30:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LP 2 · gegen SG Tirschenreuth 2",
+    "description": "LP Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-12-02T19:30:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-12-02T21:30:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 2 · bei Kgl. priv. SG Waldsassen 2",
+    "description": "LP Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber Kgl. priv. SG Waldsassen 2",
+    "start": {
+     "dateTime": "2027-01-15T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-01-15T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LP 2 · gegen SG Liebenstein 1",
+    "description": "LP Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-01-27T19:30:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-01-27T21:30:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 2 · bei SV Großensees 1",
+    "description": "LP Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber SV Großensees 1",
+    "start": {
+     "dateTime": "2027-02-12T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-02-12T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LP 2 · gegen SV Wildenau 1",
+    "description": "LP Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-02-24T19:30:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-02-24T21:30:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 2 · bei SG Tirschenreuth 2",
+    "description": "LP Gauliga, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber SG Tirschenreuth 2",
+    "start": {
+     "dateTime": "2027-03-08T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-03-08T22:00:00+01:00"
+    }
+   }
+  ],
+  "LP 3": [
+   {
+    "summary": "[HEIM] LP 3 · gegen SV Wildenau 2",
+    "description": "LP B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-10-16T20:00:00+02:00"
+    },
+    "end": {
+     "dateTime": "2026-10-16T22:00:00+02:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 3 · bei SG Bärnau 1",
+    "description": "LP B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber SG Bärnau 1",
+    "start": {
+     "dateTime": "2026-10-29T19:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-10-29T21:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LP 3 · gegen SV Ottengrün 2",
+    "description": "LP B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-11-27T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-11-27T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LP 3 · gegen Kgl. priv. SG Mitterteich 2",
+    "description": "LP B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2026-12-11T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2026-12-11T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 3 · bei SV Wildenau 2",
+    "description": "LP B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenhaus Wildenau, Schützenstr. 6, 95703 Plößberg",
+    "start": {
+     "dateTime": "2027-01-20T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-01-20T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[HEIM] LP 3 · gegen SG Bärnau 1",
+    "description": "LP B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Heinrich-Schärl-Schießanlage, St.-Leonhard-Platz 1, 95689 Fuchsmühl",
+    "start": {
+     "dateTime": "2027-02-05T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-02-05T22:00:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 3 · bei SV Ottengrün 2",
+    "description": "LP B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Schützenheim bei der kleinen Kappl, Ottengrün",
+    "start": {
+     "dateTime": "2027-03-05T19:30:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-03-05T21:30:00+01:00"
+    }
+   },
+   {
+    "summary": "[AUSWÄRTS] LP 3 · bei Kgl. priv. SG Mitterteich 2",
+    "description": "LP B-Klasse, Saison 2026/27. Endzeit geschätzt. Quelle: RWK-Onlinemelder, Stand 22.12.2026.",
+    "location": "Beim Gastgeber Kgl. priv. SG Mitterteich 2",
+    "start": {
+     "dateTime": "2027-03-19T20:00:00+01:00"
+    },
+    "end": {
+     "dateTime": "2027-03-19T22:00:00+01:00"
+    }
+   }
+  ]
+ }
+}
