@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schussbild-App</title>
+<meta name="claude:search" content="Handy-Webseite, die das Ergebnis eines Luftgewehr- oder Luftpistolen-Wettkampfs als Schussbild zeigt. Man fotografiert den QR-Code vom Standbildschirm oder fügt dessen Text ein, die Seite zeichnet alle Treffer maßstabsgetreu auf die 10-m-Scheibe und rechnet Serien, Ringe, Zehntel und Teiler. Startet mit der Eingabe. Ähnlich der Trefferanzeige elektronischer Schießstände.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d6e1f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0f1a12);--card:light-dark(#fff,#18241b);--ink:light-dark(#111,#eceef0);--mute:light-dark(#5d6168,#a3a8af);--line:light-dark(#d6ddd3,#2b3a2e);--acc:#0d6e1f;--shot:#ffcc00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(16px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{padding-bottom:0}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:600;margin:0 0 6px}
+header.band{background:#0d6e1f;color:#fff;padding-bottom:20px}header .meta,header .meta b{color:#e3f1e5}.beta{background:#fff!important;color:#0d6e1f!important}
+.spr{margin:0 0 10px;font-size:18px;font-style:italic;color:#e3f1e5}.spr small{font-size:.72em;color:inherit}
+.hd{display:flex;gap:16px;align-items:center}.logo{flex:none;width:clamp(56px,12vw,88px);height:auto;border-radius:50%;background:#fff;padding:3px}
+.app{margin:0 0 8px;font-size:clamp(34px,8vw,52px);line-height:1.05}.beta{display:inline-block;margin:0;padding:2px 10px;border-radius:99px;background:var(--acc);color:#fff;font-size:13px;font-weight:600}
+footer{font-size:14px;color:var(--mute)}footer h3{font-size:15px;color:var(--ink);margin:18px 0 4px}footer p{margin:4px 0}
+h2{font-size:20px;margin:0 0 12px;font-weight:600}
+.meta{color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 18px;margin:0}
+.meta b{color:var(--ink);font-weight:500}
+main{display:grid;gap:clamp(16px,3vw,32px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.tgt{background:var(--card);border-radius:14px;padding:10px;position:relative}
+svg#t{display:block;width:100%;aspect-ratio:1;touch-action:manipulation}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:focus-visible,.btn:focus-within,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn input{position:absolute;width:1px;height:1px;opacity:0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:14px;overflow:hidden}
+.figs div{background:var(--card);padding:12px 14px}
+.figs b{display:block;font-size:clamp(24px,4vw,34px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.figs span{color:var(--mute);font-size:14px}
+.figs .big{grid-column:span 3;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.figs .big b{font-size:clamp(44px,9vw,64px);color:var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 10px}
+.chips button{padding:0 12px;font-variant-numeric:tabular-nums}
+.ser{background:var(--card);border-radius:14px;padding:6px 12px}
+.row{display:grid;grid-template-columns:2.6em minmax(0,1fr) 4.2em;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.hrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.hrow:last-child{border:0}.hrow div{flex:1}.hrow small{display:block}.hrow.cur div{color:var(--acc)}
+.row>span:first-child{color:var(--mute);font-size:14px}
+.row .sum{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.row .sum small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.cells button{min-height:38px;padding:0;justify-content:center;font-size:13px;font-variant-numeric:tabular-nums;border-radius:6px}
+.cells button.ix{font-weight:700}
+.cells button.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+.cells button.last{box-shadow:inset 0 -3px 0 var(--acc)}
+@media(max-width:600px){.cells{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#info{min-height:1.5em;color:var(--mute);margin:8px 0 0;font-size:15px}
+#info.err{color:#d0021b}
+.load{background:var(--card);border-block:1px solid var(--line);margin-top:16px}
+.load .grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.load .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+p.small,small{font-size:14px;color:var(--mute)}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+label.f{display:grid;gap:4px;margin:8px 0;font-size:14px;color:var(--mute)}
+ul.chk{margin:6px 0;padding-left:1.2em;font-size:14px}
+#cam{display:none;position:fixed;inset:0;background:#000;z-index:9;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
+#cam video{max-width:100%;max-height:75vh;border-radius:10px}
+#cam.on{display:flex}
+#cam p{color:#fff;margin:0}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hd"><img class="logo" src="logo.jpg" alt="Logo Schützengesellschaft „Andreas Hofer“ Fuchsmühl" width="72" height="72"><div>
+  <h1 class="app">Schussbild-App</h1><p class="spr">Der 10<small>er</small> ist in der Mitte.</p><span class="beta">Beta · nur vereinsintern</span>
+</div></div></header>
+
+<section class="band load"><div class="wrap grid">
+  <div>
+    <h2>Schussbild laden</h2>
+    <div class="tools">
+      <button id="live" class="pri" type="button">QR-Code fotografieren</button>
+      <label class="btn" for="file">Bild hochladen<input id="file" type="file" accept="image/*"></label>
+    </div>
+    <p class="small">„QR-Code fotografieren“ öffnet die Kamera und erkennt den Code automatisch. Mit „Bild hochladen“ nimmst du ein Foto, das du vorher vom QR-Code aufgenommen hast. Es muss der QR-Code eines Stands der SG „Andreas Hofer“ Fuchsmühl sein, andere QR-Codes funktionieren nicht. Alles bleibt im Handy.</p>
+    <h2 style="margin-top:24px">Angaben</h2>
+    <label class="f">Art<select id="art"><option>Training</option><option>Rundenwettkampf</option><option>Meisterschaft</option><option value="Wettkampf">Sonstiger Wettkampf</option></select></label>
+    <label class="f">Ort<input id="ort" type="text" placeholder="z. B. Schützenhaus Fuchsmühl" style="font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px"></label>
+    <label class="f">Schuss pro Serie<select id="sz"><option>10</option><option>5</option><option>20</option><option>15</option></select></label>
+  </div>
+  <div>
+    <details>
+      <summary>Einstellungen und Datenprüfung</summary>
+      <label class="f">Scheibe
+        <select id="disc"><option value="auto">Automatisch aus Disziplin</option><option value="LG">Luftgewehr 10 m</option><option value="LP">Luftpistole 10 m</option></select></label>
+      <label class="f">Wertung
+        <select id="wert"><option value="auto">Automatisch (Auflage = Zehntel)</option><option value="ring">Ganze Ringe</option><option value="zt">Zehntel</option></select></label>
+      <label class="f">Winkel 0° liegt
+        <select id="ang"><option value="math">rechts (3 Uhr), Drehung gegen den Uhrzeigersinn</option><option value="mathcw">rechts (3 Uhr), Drehung im Uhrzeigersinn</option><option value="top">oben (12 Uhr), Drehung im Uhrzeigersinn</option></select></label>
+      <div id="chk"></div>
+    </details>
+  </div>
+</div></section>
+<div class="band" id="res" hidden><div class="wrap" style="margin-bottom:16px"><h2 id="rname" style="font-size:clamp(24px,4vw,32px);margin:0 0 4px"></h2><p class="meta" id="rmeta"></p></div><main class="wrap">
+  <section>
+    <div class="tgt"><svg id="t" role="img" aria-label="Schussbild auf der Scheibe"></svg></div>
+    <div class="tools">
+      <button id="zFit" class="on" type="button">Zoom auf Treffer</button>
+      <button id="zAll" type="button">Ganze Scheibe</button>
+      <button id="zNum" type="button">Schussnummern</button>
+    </div>
+  </section>
+  <section>
+    <div class="figs" id="figs"></div>
+    <div class="tools"><button id="smxBtn" type="button">An Shotmetrix übergeben</button></div>
+    <div id="smx" class="ser" hidden style="margin-top:10px;padding:14px;text-align:center">
+      <img id="smxImg" alt="Shotmetrix-QR-Code" style="width:100%;max-width:340px;background:#fff;image-rendering:pixelated">
+      <div class="tools" style="justify-content:center"><a id="smxOpen" class="btn pri" href="#" target="_blank" rel="noopener">In Shotmetrix öffnen</a><button id="smxSave" type="button">Als Bild speichern</button></div>
+      <p class="small" id="smxNote"></p>
+      <ul class="chk" style="text-align:left;color:var(--mute)">
+        <li>Jeder Code lässt sich nur einmal einlösen. Danach meldet Shotmetrix „bereits eingelöst“.</li>
+        <li>Zum Speichern im eigenen Konto bei Shotmetrix anmelden. Ansehen geht auch ohne Konto.</li>
+        <li>Das Ergebnis zählt in Shotmetrix für Training, Statistik und Logbuch, nicht für Bestenlisten, Wettkämpfe oder Duelle.</li>
+        <li>Shotmetrix prüft, ob Wert und Trefferlage zusammenpassen. Passt ein Schuss nicht, kann kein Code erzeugt werden.</li>
+        <li>Die Daten werden erst beim Öffnen oder Scannen des Codes an Shotmetrix übertragen, verschlüsselt und nur für Shotmetrix lesbar.</li>
+      </ul>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="ser" id="ser"></div>
+    <p id="info"></p>
+  </section>
+</main></div>
+<section class="band"><div class="wrap"><h2>Meine Ergebnisse</h2><div class="chips" id="hf"><button type="button" data-f="" class="on">Alle</button><button type="button" data-f="Training">Training</button><button type="button" data-f="Rundenwettkampf">RWK</button><button type="button" data-f="Meisterschaft">Meisterschaft</button><button type="button" data-f="Wettkampf">Sonstige</button><select id="hd" aria-label="Disziplin"><option value="">Alle Disziplinen</option></select></div><div class="ser" id="hist"></div><div class="tools"><button id="bak" type="button">Sicherung speichern</button><label class="btn" for="rst">Sicherung laden<input id="rst" type="file" accept=".json,application/json"></label></div>
+<p class="small" id="bakInfo">Die Ergebnisse liegen im Speicher der App auf diesem Handy. Beim Löschen der Browserdaten oder Neuinstallieren gehen sie verloren. Darum ab und zu „Sicherung speichern“ und die Datei z. B. in Google Drive oder Downloads ablegen.</p></div></section>
+
+
+<footer class="band"><div class="wrap">
+  <p><b style="color:var(--ink)">Schussbild-App der Schützengesellschaft „Andreas Hofer“ Fuchsmühl e.V.</b><br>QR-Code-Entwicklung auf den Ständen: Richard Ernstberger<br>App-Entwicklung: Christoph Schröck<br>Version 0.9 Beta, nur zur vereinsinternen Nutzung.</p>
+  <details><summary>Info, Versionshinweise, Impressum und Datenschutz</summary>
+    <h3>Was ist neu</h3>
+    <p><b>0.9 Beta (15.12.2026):</b> Vereinslogo und Vereinsgrün, Übergabe an Shotmetrix, Sicherung als Datei, Impressum und Datenschutz, bessere QR-Erkennung.<br><b>0.5 Beta (14.12.2026):</b> Erste Version mit Scan, Schussbild, Serien, Wertung und gespeicherten Ergebnissen.</p>
+    <h3>Impressum</h3>
+    <p>Christoph Schröck<br>Bürgermeister-Gustl-Fürst-Straße 14<br>95689 Fuchsmühl<br>E-Mail: christoph.schroeck@andreas-hofer-fuchsmuehl.de</p>
+    <h3>Datenschutz</h3>
+    <p>Verantwortlich: Christoph Schröck (Anschrift siehe Impressum).</p>
+    <p>Alle Ergebnisse, Angaben und Fotos bleiben auf deinem Gerät, im Speicher dieser App. Es gibt keinen eigenen Server und kein Benutzerkonto. Fotos vom QR-Code werden nur ausgewertet, nicht gespeichert oder hochgeladen.</p>
+    <p>Die App wird über GitHub Pages (GitHub Inc., USA) ausgeliefert. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse. Siehe die Datenschutzerklärung von GitHub.</p>
+    <p>Daten gehen nur dann an Shotmetrix (Shotmetrix Kemmer GmbH), wenn du selbst „An Shotmetrix übergeben“ nutzt und den Code öffnest oder scannst. Dann gilt die Datenschutzerklärung von Shotmetrix.</p>
+    <p>Daten löschen: In „Meine Ergebnisse“ einzeln löschen oder die App deinstallieren bzw. die Websitedaten im Browser löschen.</p>
+    <h3>Verwendete Software</h3>
+    <p>Shotmetrix-QRCode (Apache License 2.0, © Shotmetrix Kemmer GmbH). Diese App erzeugt QR-Codes im Shotmetrix-Format und ist kein Produkt von Shotmetrix.<br>zxing-wasm (MIT) mit ZXing-C++ (Apache License 2.0) · jsQR (Apache License 2.0) · qrcode-generator (MIT, © Kazuhiko Arase).<br>Quellcode und Lizenztexte: github.com/chemograph/schussbild</p>
+  </details>
+</div></footer>
+
+<div id="cam" role="dialog" aria-label="Live-Scan"><video id="vid" playsinline muted></video><p id="camMsg">QR-Code mittig ins Bild halten, Handy ruhig halten …</p><button id="camX" type="button">Abbrechen</button></div>
+
+<script src="zxing-reader.js"></script>
+<script src="jsQR.js"></script>
+<script src="qrcode-generator.js"></script>
+<script type="module">import{qrCodeUrl}from"./shotmetrix-qrcode.mjs";window.smxUrl=qrCodeUrl;</script>
+<script>
+{
+
+// Scheibenmaße laut Rich (Ø in mm, Ring 10 … 1). Bei LG steht in der Tabelle zweimal "9", der zweite ist der 8er.
+const T={
+  LG:{name:'Luftgewehr 10 m',d:[0.5,5.5,10.5,15.5,20.5,25.5,30.5,35.5,40.5,45.5],black:30.5,max:50,ix:10.2,ixd:0.5,bullet:4.5,step:2.5,minZoom:7},
+  LP:{name:'Luftpistole 10 m',d:[11.5,27.5,43.5,59.5,75.5,91.5,107.5,123.5,139.5,155.5],black:59.5,max:160,ix:10.4,ixd:5.0,bullet:4.5,step:8,minZoom:16}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=s=>parseFloat(String(s).trim().replace(',','.'));
+const fmt=(x,d=1)=>x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const SZ=()=>+$('sz').value||10;
+let st={data:null,ser:-1,sel:-1,zoom:'fit',nums:false};
+
+function parse(raw){
+  const s=String(raw).replace(/\s+/g,' ');
+  const h=s.match(/<H>(.*?)<\/H>/i), b=s.match(/<Sh>(.*?)<\/Sh>/i);
+  if(!h&&!b) throw new Error('Kein <H>- oder <Sh>-Block im Text gefunden.');
+  const f=h?h[1].split('|').map(x=>x.trim()):[];
+  const head={date:f[0]||'',time:f[1]||'',name:f[2]||'',stand:f[3]||'',disc:f[4]||'',soll:parseInt(f[5])||0,info:f[6]||''};
+  const shots=[];const bad=[];
+  (b?b[1]:'').split('#').map(x=>x.trim()).filter(Boolean).forEach((g,i)=>{
+    const p=g.split('|');const v=num(p[0]),r=num(p[1]),a=num(p[2]);
+    if(p.length<3||[v,r,a].some(isNaN)) bad.push(i+1); else shots.push({n:shots.length+1,v,r,a});
+  });
+  if(shots.length>60) shots.length=60;
+  return {head,shots,bad};
+}
+function typeOf(d){const m=$('disc').value;if(m!=='auto')return m;return /pist/i.test(d.head.disc)?'LP':'LG'}
+function xy(s){const mm=s.r/100,m=$('ang').value;let rad=s.a*Math.PI/180;
+  if(m==='math')return[mm*Math.cos(rad),-mm*Math.sin(rad)];
+  if(m==='mathcw')return[mm*Math.cos(rad),mm*Math.sin(rad)];
+  return[mm*Math.sin(rad),-mm*Math.cos(rad)];}
+// Erwarteter Zehntelwert aus dem Teiler: 10,0 bei (Radius 10er + Geschossradius), je Zehntel 1/10 Ringbreite
+function expect(t,s){const edge=t.d[0]/2+t.bullet/2;return Math.min(10.9,Math.max(0,Math.floor((10+(edge-s.r/100)/t.step)*10+1e-6)/10))}
+
+function drawTarget(){
+  const svg=$('t'),d=st.data;const t=T[d?typeOf(d):'LG'];
+  const shown=d?d.shots.filter(s=>st.ser<0||Math.floor((s.n-1)/SZ())===st.ser):[];
+  let R=t.max/2;
+  if(st.zoom==='fit'&&shown.length){const far=Math.max(...shown.map(s=>s.r/100))+t.bullet/2;R=Math.min(t.max/2,Math.max(t.minZoom,far*1.12))}
+  let o=`<rect x="${-R}" y="${-R}" width="${2*R}" height="${2*R}" fill="#fbfbf8"/>`;
+  const fs=t.step*0.5,lw=Math.max(0.04,R/260);
+  for(let i=t.d.length-1;i>=0;i--){const rr=t.d[i]/2,inB=t.d[i]<=t.black+0.01;
+    o+=`<circle r="${rr}" fill="${inB?'#141414':'#fbfbf8'}" stroke="${inB&&i<t.d.length-1&&t.d[i+1]<=t.black+.01?'#fbfbf8':'#141414'}" stroke-width="${lw}"/>`;}
+  if(t===T.LG) o+=`<circle r="${t.d[0]/2}" fill="#fbfbf8"/>`;
+  else o+=`<circle r="${t.ixd/2}" fill="none" stroke="#fbfbf8" stroke-width="${lw}" stroke-dasharray="${lw*3} ${lw*3}"/>`;
+  for(let i=2;i<t.d.length;i++){const ring=10-i,mid=(t.d[i-1]+t.d[i])/4,c=t.d[i]<=t.black+.01?'#fbfbf8':'#141414';
+    if(mid>R)continue;
+    for(const[x,y]of[[mid,0],[-mid,0],[0,mid],[0,-mid]])o+=`<text x="${x}" y="${y}" fill="${c}" font-size="${fs}" text-anchor="middle" dominant-baseline="central">${ring}</text>`;}
+  const br=t.bullet/2,last=d?d.shots.length:0;
+  shown.forEach(s=>{const[x,y]=xy(s),isL=s.n===last,isS=s.n===st.sel;
+    o+=`<g data-n="${s.n}"><circle cx="${x}" cy="${y}" r="${br}" fill="${isL||isS?'#d62828':'#ffcc00'}" fill-opacity=".75" stroke="${isS?'#fff':'#141414'}" stroke-width="${Math.max(lw*1.4,br*0.08)}"/>`;
+    if(st.nums||st.ser>=0||isL||isS)o+=`<text x="${x}" y="${y}" font-size="${br*0.95}" text-anchor="middle" dominant-baseline="central" fill="#141414" font-weight="600">${s.n}</text>`;
+    o+='</g>';});
+  svg.setAttribute('viewBox',`${-R} ${-R} ${2*R} ${2*R}`);svg.innerHTML=o;
+}
+function serOf(sh){const g=[];sh.forEach(s=>{(g[Math.floor((s.n-1)/SZ())]??=[]).push(s)});return g}
+function render(){
+  const d=st.data;$('res').hidden=!d;if(!d)return;
+  const t=T[typeOf(d)],h=d.head,sh=d.shots;
+  const us=x=>String(x).replace(/_/g,' ');$('rname').textContent=us(h.name||'Schussbild');
+  const date=h.date.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/,'$1.$2.$3');
+  $('rmeta').innerHTML=[[$('art').value,''],[$('ort').value.trim(),''],[us(h.disc||t.name),''],[us(h.info),''],[h.stand,'Stand '],[date+(h.time?', '+h.time:''),'']].filter(x=>x[0]).map(([v,p])=>`<span>${esc(p)}<b>${esc(v)}</b></span>`).join('');
+  const zt=sh.reduce((a,s)=>a+s.v,0),ring=sh.reduce((a,s)=>a+Math.floor(s.v),0),ix=sh.filter(s=>s.v>=t.ix-1e-9).length;
+  const best=sh.length?sh.reduce((a,s)=>s.r<a.r?s:a):null;
+  const wm=$('wert').value,Z=wm==='zt'||(wm==='auto'&&/auflage/i.test(h.disc+' '+h.info));
+  $('figs').innerHTML=`<div class="big">${Z?`<b>${fmt(zt)}</b><span>Zehntel (Auflage) · ${ring} Ringe</span>`:`<b>${ring}</b><span>Ringe · ${fmt(zt)} Zehntel</span>`}</div>
+   <div><b>${sh.length}${h.soll?'/'+h.soll:''}</b><span>Schuss</span></div>
+   <div><b>${ix}</b><span>Innenzehner</span></div>
+   <div><b>${best?fmt(best.r):'–'}</b><span>bester Teiler${best?', Schuss '+best.n:''}</span></div>`;
+  const g=serOf(sh);
+  $('chips').innerHTML=`<button type="button" data-s="-1" class="${st.ser<0?'on':''}">Alle</button>`+g.map((x,i)=>`<button type="button" data-s="${i}" class="${st.ser===i?'on':''}">S${i+1}</button>`).join('');
+  $('ser').innerHTML=g.map((x,i)=>`<div class="row"><span>S${i+1}</span><div class="cells">${x.map(s=>`<button type="button" data-n="${s.n}" class="${s.v>=t.ix-1e-9?'ix ':''}${s.n===st.sel?'sel ':''}${s.n===sh.length?'last':''}" aria-label="Schuss ${s.n}: ${fmt(s.v)}">${fmt(s.v)}</button>`).join('')}</div><div class="sum">${Z?fmt(x.reduce((a,s)=>a+s.v,0)):x.reduce((a,s)=>a+Math.floor(s.v),0)}<small>${Z?x.reduce((a,s)=>a+Math.floor(s.v),0):fmt(x.reduce((a,s)=>a+s.v,0))}</small></div></div>`).join('')||'<p class="small">Keine Schüsse im Text.</p>';
+  const s=sh.find(s=>s.n===st.sel);
+  info(s?`Schuss ${s.n}: ${fmt(s.v)} · Teiler ${fmt(s.r)} · Winkel ${fmt(s.a,1)}°`:'Auf einen Wert oder Treffer tippen für Details. Fett = Innenzehner, orange = letzter Schuss.');
+  // Datenprüfung
+  const off=sh.filter(s=>Math.abs(expect(t,s)-s.v)>0.05);
+  $('chk').innerHTML=`<p class="small">Geprüft wird, ob der Zehntelwert zum Teiler passt (10,0 bei ${fmt(t.d[0]/2+t.bullet/2,2)} mm, je Zehntel ${fmt(t.step/10,2)} mm).</p>`+
+   (off.length?`<ul class="chk">${off.map(s=>`<li>Schuss ${s.n}: ${fmt(s.v)} angegeben, Teiler ${fmt(s.r)} ergibt ${fmt(expect(t,s))}</li>`).join('')}</ul>`:'<p class="small">Alle Werte passen zum Teiler.</p>')+
+   (d.bad.length?`<p class="small">Nicht lesbare Gruppen: ${d.bad.join(', ')}</p>`:'');
+  drawTarget();
+}
+// Verlauf in IndexedDB
+const db=new Promise((ok,no)=>{try{const r=indexedDB.open('schussbild',1);r.onupgradeneeded=()=>r.result.createObjectStore('e',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
+const tx=(m,f)=>db.then(d=>new Promise((ok,no)=>{const t=d.transaction('e',m),q=f(t.objectStore('e'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}));
+navigator.storage?.persist?.().catch(()=>{});
+async function save(text){const all=await tx('readonly',o=>o.getAll());const old=all.find(e=>e.text===text);
+  const e={...(old||{saved:Date.now()}),text,art:$('art').value,ort:$('ort').value.trim(),sz:SZ()};const id=await tx('readwrite',o=>o.put(e));st.id=old?old.id:id;hist()}
+async function hist(){let all=[];try{all=await tx('readonly',o=>o.getAll())}catch(e){$('hist').innerHTML='<p class="small">Speicher nicht verfügbar.</p>';return}
+  all.sort((a,b)=>b.saved-a.saved);const hf=window.HF||'';const n0=all.length;if(hf)all=all.filter(e=>(e.art||'Wettkampf')===hf);
+  const dOf=e=>{try{return parse(e.text).head.disc.replace(/_/g,' ').trim()||'?'}catch(x){return '?'}};
+  const sel=$('hd'),cur=sel.value,ds=[...new Set(all.map(dOf))].sort();
+  sel.innerHTML='<option value="">Alle Disziplinen</option>'+ds.map(d=>`<option${d===cur?' selected':''}>${esc(d)}</option>`).join('');
+  if(cur&&ds.includes(cur))all=all.filter(e=>dOf(e)===cur);
+  $('hist').innerHTML=all.map(e=>{let h={},n=0,r=0;try{const d=parse(e.text);h=d.head;n=d.shots.length;r=d.shots.reduce((a,s)=>a+Math.floor(s.v),0)}catch(x){}
+    return `<div class="hrow${e.id===st.id?' cur':''}"><div><b>${esc((h.date||'').replace(/\//g,'.'))} · ${esc(h.disc||'?')}</b><small>${esc(e.art||'')}${e.ort?', '+esc(e.ort):''} · ${n} Schuss · ${r} Ringe${e.smx?' · an Shotmetrix übergeben':''}</small></div><button type="button" data-o="${e.id}">Öffnen</button><button type="button" data-d="${e.id}">Löschen</button></div>`}).join('')||(n0&&hf?'<p class="small">Keine passenden Ergebnisse.</p>':'<p class="small">Noch keine Ergebnisse gespeichert. Jeder Scan wird automatisch hier abgelegt.</p>')}
+$('hd').addEventListener('change',()=>hist());
+$('hf').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;window.HF=b.dataset.f;for(const x of $('hf').children)x.classList.toggle('on',x===b);hist()});
+$('hist').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.o){const e=await tx('readonly',o=>o.get(+b.dataset.o));if(!e)return;$('art').value=e.art||'Wettkampf';$('ort').value=e.ort||'';$('sz').value=String(e.sz||10);st.id=e.id;load(e.text,'Gespeichertes Ergebnis',true)}
+  if(b.dataset.d){if(b.dataset.c){await tx('readwrite',o=>o.delete(+b.dataset.d));if(st.id===+b.dataset.d){st.id=null;st.data=null;render()}hist()}else{b.dataset.c=1;b.textContent='Wirklich?';b.classList.add('pri');setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Löschen';b.classList.remove('pri')}},4000)}}});
+async function backup(){const all=await tx('readonly',o=>o.getAll());const d=new Date(),n=`Schussbild-Sicherung_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  const f=new File([JSON.stringify({app:'schussbild',v:1,saved:Date.now(),entries:all.map(({id,...e})=>e)})],n,{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:n});done(all.length);return}}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);done(all.length)}
+function done(k){try{localStorage.setItem('sb-bak',Date.now())}catch(e){}info(k+' Ergebnisse gesichert.');bakNote()}
+function bakNote(){let t=0;try{t=+localStorage.getItem('sb-bak')||0}catch(e){}const el=$('bakInfo');if(t&&!el.dataset.base)el.dataset.base=el.textContent;if(t)el.textContent=(el.dataset.base||el.textContent)+' Letzte Sicherung: '+new Date(t).toLocaleDateString('de-DE')+'.'}
+$('bak').addEventListener('click',()=>backup().catch(e=>info('Sicherung fehlgeschlagen: '+e.message,true)));
+$('rst').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;
+  try{const j=JSON.parse(await f.text());if(j.app!=='schussbild'||!Array.isArray(j.entries))throw new Error('Keine Schussbild-Sicherung.');
+    const have=new Set((await tx('readonly',o=>o.getAll())).map(e=>e.text));let k=0;
+    for(const e of j.entries){if(typeof e.text!=='string'||have.has(e.text))continue;parse(e.text);await tx('readwrite',o=>o.put({text:e.text,saved:+e.saved||Date.now(),art:String(e.art||''),ort:String(e.ort||''),sz:+e.sz||10}));k++}
+    hist();info(k+' Ergebnisse aus der Sicherung übernommen'+(j.entries.length-k?', '+(j.entries.length-k)+' waren schon vorhanden.':'.'))}
+  catch(e){info('Sicherung konnte nicht geladen werden: '+e.message,true)}});
+bakNote();
+// Shotmetrix-Übergabe (offizieller Encoder von Shotmetrix, verschlüsselt im Handy)
+const SMX_KEY='G6bDi6iNtkyrkAsv+upJPQxE9Vj2jY6BEhSX5weZIB8=';let smxPng=null;
+function smxDisc(d){const lp=typeOf(d)==='LP',auf=/auflage/i.test(d.head.disc+' '+d.head.info);return(lp?3:1)+(auf?1:0)}
+function smxTime(h){const m=h.date.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/),t=(h.time||'0:0:0').split(':').map(Number);return m?new Date(+m[3],m[2]-1,+m[1],t[0]||0,t[1]||0,t[2]||0):new Date()}
+async function smxMake(){const d=st.data;if(!d)return;const box=$('smx');
+  if(!window.smxUrl){info('Shotmetrix-Baustein noch nicht geladen, bitte kurz warten.',true);return}
+  const wm=$('wert').value,Z=wm==='zt'||(wm==='auto'&&/auflage/i.test(d.head.disc+' '+d.head.info));
+  let url;try{url=await smxUrl({publicKey:SMX_KEY,discipline:smxDisc(d),decimal:Z,time:smxTime(d.head),
+    shots:d.shots.map(s=>{const[x,y]=xy(s);return{x:+x.toFixed(2),y:+(-y).toFixed(2),value:s.v}})})}
+  catch(e){info('Shotmetrix-Code nicht möglich: '+e.message.replace(/^shot (\d+)/,'Schuss $1').replace('value does not match the position','Wert passt nicht zur Trefferlage (Daten der Anzeige prüfen)'),true);return}
+  const q=qrcode(0,'L');const P='https://shotmetrix.com/api/qrcode/';q.addData(P,'Byte');q.addData(url.slice(P.length),'Alphanumeric');q.make();
+  const n=q.getModuleCount(),k=8,c=document.createElement('canvas');c.width=c.height=(n+8)*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let col=0;col<n;col++)if(q.isDark(r,col))g.fillRect((col+4)*k,(r+4)*k,k,k);
+  $('smxImg').src=c.toDataURL('image/png');smxPng=await new Promise(ok=>c.toBlob(ok,'image/png'));
+  $('smxOpen').href=url;box.hidden=false;
+  if(st.id){const e=await tx('readonly',o=>o.get(st.id));if(e){const was=e.smx;e.smx=Date.now();await tx('readwrite',o=>o.put(e));
+    $('smxNote').textContent=(was?'Achtung: Dieses Ergebnis wurde schon am '+new Date(was).toLocaleDateString('de-DE')+' übergeben. ':'')+'';hist()}}
+  box.scrollIntoView({block:'nearest'})}
+$('smxBtn').addEventListener('click',()=>smxMake());
+$('smxSave').addEventListener('click',async()=>{if(!smxPng)return;const f=new File([smxPng],'Shotmetrix_'+(st.data?.head.date||'').replace(/\//g,'-')+'.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove()});
+function info(m,err){const e=$('info');e.textContent=m;e.className=err?'err':''}
+function load(text,src,noSave){
+  try{const d=parse(text);st={...st,data:d,ser:-1,sel:-1};$('smx').hidden=true;st.txt=text.trim();render();
+    if(src)info(src+' – '+d.shots.length+' Schuss geladen.');
+    if(!noSave)save(text.trim()).catch(()=>{});
+    $('t').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  }catch(e){info(e.message,true)}
+}
+
+// QR aus Bild lesen: erst BarcodeDetector (Android/Chrome), sonst jsQR in mehreren Größen
+try{ZXingWASM.prepareZXingModule({overrides:{locateFile:(p,pre)=>p.endsWith('.wasm')?'zxing_reader.wasm':pre+p},fireImmediately:true})}catch(e){}
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+function grab(src,max,crop){const w0=src.videoWidth||src.naturalWidth||src.width,h0=src.videoHeight||src.naturalHeight||src.height;
+  let sx=0,sy=0,sw=w0,sh=h0;if(crop){const m=Math.min(w0,h0)*crop;sx=(w0-m)/2;sy=(h0-m)/2;sw=sh=m}
+  const k=Math.min(1,max/Math.max(sw,sh));cv.width=Math.round(sw*k);cv.height=Math.round(sh*k);cx.drawImage(src,sx,sy,sw,sh,0,0,cv.width,cv.height);return cx.getImageData(0,0,cv.width,cv.height)}
+async function zx(im){try{const r=await ZXingWASM.readBarcodes(im,{formats:['QRCode'],tryHarder:true,maxNumberOfSymbols:1});return r[0]&&r[0].isValid?r[0].text:null}catch(e){return null}}
+async function decodeImg(src,quick){
+  if('BarcodeDetector' in window){try{const r=await new BarcodeDetector({formats:['qr_code']}).detect(src);if(r[0])return r[0].rawValue}catch(e){}}
+  const tries=quick?[[1600,0.8],[1600,0]]:[[2400,0],[1600,0],[1600,0.7]];
+  for(const[m,c]of tries){const im=grab(src,m,c);let t=window.ZXingWASM?await zx(im):null;
+    if(!t&&!quick&&window.jsQR){const r=jsQR(im.data,im.width,im.height,{inversionAttempts:'attemptBoth'});t=r&&r.data}
+    if(t)return t}
+  return null;
+}
+$('file').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;info('Lese QR-Code …');
+  const img=new Image();img.src=URL.createObjectURL(f);
+  try{await img.decode();const txt=await decodeImg(img);
+    if(txt&&!/<Sh>/i.test(txt))info('Das ist kein QR-Code von einem Stand der SG „Andreas Hofer“ Fuchsmühl.',true);else if(txt)load(txt,'QR-Code gelesen');else info('Kein QR-Code erkannt. Näher ran, gerade halten, Spiegelungen vermeiden.',true);
+  }catch(err){info(err.message,true)}finally{URL.revokeObjectURL(img.src);e.target.value=''}
+});
+let stream=null,loop=0;
+function stopCam(){$('cam').classList.remove('on');cancelAnimationFrame(loop);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
+$('live').addEventListener('click',async()=>{
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:2560},height:{ideal:1440},advanced:[{focusMode:'continuous'}]}});}
+  catch(e){info('Kamera nicht erlaubt. Bitte „Bild hochladen“ nutzen.',true);return}
+  const v=$('vid');v.srcObject=stream;await v.play();$('cam').classList.add('on');let busy=false;
+  const tick=async()=>{if(!stream)return;if(!busy&&v.readyState>=2){busy=true;const r=await decodeImg(v,true).catch(()=>null);busy=false;
+    if(r){if(/<Sh>/i.test(r)){stopCam();load(r,'QR-Code gelesen');return}$('camMsg').textContent='Anderer QR-Code erkannt. Es funktionieren nur die QR-Codes der Stände der SG „Andreas Hofer“ Fuchsmühl.'}}loop=requestAnimationFrame(tick)};tick();
+});
+$('camX').addEventListener('click',stopCam);
+$('disc').addEventListener('change',render);
+for(const id of['art','ort','sz']){const el=$(id);try{const v=localStorage.getItem('sb-'+id);if(v!==null)el.value=v}catch(e){}el.addEventListener(id==='ort'?'input':'change',()=>{try{localStorage.setItem('sb-'+id,el.value)}catch(e){}if(id==='sz')st.ser=-1;render();if(st.id&&st.data)save(st.txt||'').catch(()=>{})})}
+$('wert').addEventListener('change',render);$('ang').addEventListener('change',render);
+function zoom(z){st.zoom=z;$('zFit').classList.toggle('on',z==='fit');$('zAll').classList.toggle('on',z==='all');drawTarget()}
+$('zFit').addEventListener('click',()=>zoom('fit'));$('zAll').addEventListener('click',()=>zoom('all'));
+$('zNum').addEventListener('click',()=>{st.nums=!st.nums;$('zNum').classList.toggle('on',st.nums);drawTarget()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.ser=+b.dataset.s;st.sel=-1;render()});
+const pick=n=>{st.sel=st.sel===n?-1:n;if(st.sel>0&&st.ser>=0&&Math.floor((n-1)/SZ())!==st.ser)st.ser=-1;render()};
+$('ser').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b)pick(+b.dataset.n)});
+$('t').addEventListener('click',e=>{const g=e.target.closest('g[data-n]');if(g)pick(+g.dataset.n)});
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// Start: Daten aus der Adresse (#<H>…), sonst zuletzt geladene, sonst Beispiel LG
+let start='',src='';
+try{const h=decodeURIComponent(location.hash.slice(1));if(/<Sh>/i.test(h)){start=h;src='Aus dem Link'}}catch(e){}
+hist();if(start)load(start,src);
+}
+</script>
+</body>
+</html>
